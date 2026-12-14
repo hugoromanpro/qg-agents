@@ -1,0 +1,94 @@
+{
+  "maj": "2026-12-14T23:00:00+01:00",
+  "demo": true,
+  "agents": [
+    {
+      "id": "trading",
+      "nom": "Bot de trading",
+      "pole": "Finance",
+      "couleur": "#ff6f59",
+      "statut": "actif",
+      "role": "Surveille BTC, ETH et SOL en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
+      "derniere": "Contrôle horaire terminé — aucune entrée",
+      "quand": "2026-12-14T23:00",
+      "resultat": "+18,40 €",
+      "resLabel": "Résultat démo du jour",
+      "cout": "0 € / mois",
+      "coutNote": "GitHub Actions gratuit",
+      "alertes": [
+        "Stop garanti exigé par le courtier sur SOL : vérifier les frais."
+      ],
+      "equipe": [
+        {
+          "nom": "Scout",
+          "role": "Repère les cassures avec volume",
+          "statut": "actif",
+          "note": "3 marchés scannés"
+        },
+        {
+          "nom": "Shield",
+          "role": "Contrôle le risque avant chaque ordre",
+          "statut": "actif",
+          "note": "Risque crypto 4,1 % / 9 %"
+        },
+        {
+          "nom": "Taille",
+          "role": "Calcule la taille (250 €, levier ×2)",
+          "statut": "actif",
+          "note": "Prêt"
+        },
+        {
+          "nom": "Pilot",
+          "role": "Passe les ordres démo",
+          "statut": "pause",
+          "note": "Attend un signal"
+        },
+        {
+          "nom": "Journal",
+          "role": "Note chaque décision",
+          "statut": "actif",
+          "note": "12 entrées aujourd'hui"
+        }
+      ],
+      "fil": [
+        {
+          "t": "2026-12-14T23:00",
+          "type": "Observation",
+          "fait": "BTC : bougie 1 h fermée, volume sous la moyenne.",
+          "why": "Pas de cassure franche, Scout ne propose rien."
+        },
+        {
+          "t": "2026-12-14T22:00",
+          "type": "Contrôle de risque",
+          "fait": "Shield : risque cumulé crypto 4,1 % (plafond 9 %).",
+          "res": "validé"
+        },
+        {
+          "t": "2026-12-14T19:00",
+          "type": "Ordre simulé",
+          "fait": "SOL : position démo de 250 € ouverte, levier ×2.",
+          "why": "Tendance haussière + cassure du plus haut 24 h avec volume élevé."
+        },
+        {
+          "t": "2026-12-14T14:00",
+          "type": "Erreur",
+          "fait": "Connexion Capital.com refusée une fois, réessai réussi.",
+          "why": "Coupure courte côté courtier, rien à faire."
+        }
+      ],
+      "lien": "https://hugoromanpro.github.io/suivis-agent-/"
+    },
+    {
+      "id": "libre1",
+      "vide": true
+    },
+    {
+      "id": "libre2",
+      "vide": true
+    },
+    {
+      "id": "libre3",
+      "vide": true
+    }
+  ]
+}

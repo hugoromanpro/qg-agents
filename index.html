@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QG des agents</title>
+<meta name="claude:search" content="Quartier général en pixel art pour suivre une équipe d'agents IA. Chaque agent a sa pièce dans un bureau vu de haut, avec son statut, sa dernière action, son résultat, ses alertes et son coût. On clique sur une pièce pour voir le détail et le fil d'activité. Ressemble à un petit jeu de gestion façon bureau virtuel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4eee6,#1e1726);--panel:light-dark(#fffaf3,#2a2133);--ink:light-dark(#22182a,#f3ebf7);--mute:light-dark(#6b5d72,#b3a5bd);--line:light-dark(#e3d8cc,#3d3148);--ok:light-dark(#1e8a4c,#4fd08a);--warn:light-dark(#a86400,#ffc145);--bad:light-dark(#c2342c,#ff6b5e);--acc:#ff6f59;--demo:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Pixelify Sans",Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid currentColor}
+.demo{background:var(--demo);color:#22182a;font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mode{background:var(--demo);color:#22182a;font-weight:700;font-size:14px}
+.mode .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-block:10px}
+.mode span{font-weight:400}
+</style>
+<div class="mode" role="status"><div class="wrap">Paper trading — simulation <span id="modetxt">Aucun ordre réel. Données « Démo » tant que les agents ne sont pas connectés.</span></div></div>
+
+<style>
+.top{padding:28px 0 12px}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.top h1{font-size:clamp(32px,6vw,52px)}
+.top p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.sum{display:flex;gap:22px;flex-wrap:wrap}
+.sum div{font-size:13px;color:var(--mute)}
+.sum b{display:block;font-size:28px;color:var(--ink);font-family:"Pixelify Sans",Inter}
+</style>
+<header class="top"><div class="wrap">
+ <div><h1>Le QG de tes agents</h1><p>Une pièce par agent. Clique sur une pièce pour voir ce qu'il fait, s'il va bien et ce qu'il te coûte.</p></div>
+ <div class="sum" id="sum"></div>
+</div></header>
+
+<style>
+.hq{padding:8px 0 24px}
+.stage{background:#cdb9f2;border-radius:16px;overflow-x:auto;scrollbar-width:thin}
+.inner{position:relative;min-width:640px}
+#map{display:block;width:100%;height:auto;aspect-ratio:720/500;cursor:pointer}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,-100%);background:#120d18e6;color:#fff;font:600 12px/1.2 Inter;padding:4px 8px;border-radius:6px;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tag i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.tag.sel{outline:2px solid var(--acc)}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+</style>
+<section class="hq"><div class="wrap">
+ <div class="stage" id="stage"><div class="inner"><canvas id="map" width="1440" height="1000" aria-label="Le QG vu de haut : un grand open space où chaque zone correspond à un agent."></canvas><div class="tags" id="tags"></div></div></div>
+ <p class="legend">Sur téléphone, fais glisser le QG sur le côté. Les agents actifs travaillent à leur bureau. Ceux en pause vont au café. Un « ! » rouge au-dessus d'une zone = une alerte à regarder.</p>
+</div></section>
+
+<style>
+.det{padding:8px 0 32px}
+.det .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media(max-width:820px){.det .wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h2{font-size:30px;margin-bottom:4px}
+.sub{color:var(--mute);margin:0 0 14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 18px}
+.facts div{border-top:2px solid var(--line);padding-top:8px}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:2px 0 0;font-weight:700;font-size:18px}
+.team{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.team li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:8px}
+.team .av{width:32px;height:32px;image-rendering:pixelated}
+.team small{display:block;color:var(--mute);font-size:13px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.off{color:var(--mute)}
+.alerts{margin:16px 0 0;padding:12px 14px;border-radius:8px;border:1px solid var(--line)}
+.alerts.has{border-color:var(--bad)}
+.alerts p{margin:4px 0}
+.empty{text-align:center;padding:30px 10px}
+.empty h2{margin-bottom:10px}
+.steps{text-align:left;max-width:46ch;margin:14px auto 0;padding-left:20px}
+.steps li{margin:6px 0}
+</style>
+<section class="det"><div class="wrap">
+ <article class="card" id="detail" aria-live="polite"></article>
+ <aside class="card">
+  <h2 style="font-size:24px">Fil d'activité</h2>
+  <p class="sub" id="feedsub">Ce qui s'est passé récemment, heure de Paris.</p>
+  <div id="feedf" role="group" aria-label="Filtrer" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
+  <ol id="feed" style="list-style:none;margin:0;padding:0;display:grid;gap:10px"></ol>
+ </aside>
+</div></section>
+
+<style>
+.feedi{border-left:3px solid var(--line);padding:4px 0 4px 12px}
+.feedi .meta{font-size:13px;color:var(--mute)}
+.feedi .fact{margin:2px 0}
+.feedi .why{margin:6px 0 0;padding:6px 10px;border-radius:6px;background:light-dark(#f3e9f7,#342842);font-size:14px}
+.feedi .why b{font-size:12px;color:var(--mute);display:block}
+.chip{background:transparent;border:1px solid var(--line);border-radius:99px;padding:0 14px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.howto{padding:8px 0 48px}
+.howto h2{font-size:28px;margin-bottom:8px}
+.howto p{max-width:70ch;color:var(--mute)}
+details{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+textarea{width:100%;min-height:220px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px}
+.btn{background:var(--acc);color:#22182a;border:0;border-radius:8px;padding:0 18px;font-weight:700;margin-top:8px}
+</style>
+<section class="howto"><div class="wrap">
+ <h2>Ajouter un agent</h2>
+ <p>Chaque nouvel agent prend une pièce libre et doit donner les mêmes cinq infos : statut, dernière action, résultat, alertes et coût. Chaque agent écrit ces infos dans le fichier status.json de ce site, et le QG le relit toutes les minutes.</p>
+ <details><summary>Tester avec d'autres données (format JSON)</summary>
+  <textarea id="json" spellcheck="false" aria-label="Données des agents au format JSON"></textarea>
+  <button class="btn" id="apply">Mettre à jour le QG</button> <span id="jmsg" style="font-size:14px;margin-left:8px"></span>
+ </details>
+</div></section>
+
+<script>
+{
+let AGENTS=[
+ {id:"trading",nom:"Bot de trading",pole:"Finance",couleur:"#ff6f59",statut:"actif",
+  role:"Surveille BTC, ETH et SOL en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
+  derniere:"Contrôle horaire terminé — aucune entrée",quand:"2026-12-14T23:00",
+  resultat:"+18,40 €",resLabel:"Résultat démo du jour",cout:"0 € / mois",coutNote:"GitHub Actions gratuit",
+  alertes:["Stop garanti exigé par le courtier sur SOL : vérifier les frais."],
+  equipe:[
+   {nom:"Scout",role:"Repère les cassures avec volume",statut:"actif",note:"3 marchés scannés"},
+   {nom:"Shield",role:"Contrôle le risque avant chaque ordre",statut:"actif",note:"Risque crypto 4,1 % / 9 %"},
+   {nom:"Taille",role:"Calcule la taille (250 €, levier ×2)",statut:"actif",note:"Prêt"},
+   {nom:"Pilot",role:"Passe les ordres démo",statut:"pause",note:"Attend un signal"},
+   {nom:"Journal",role:"Note chaque décision",statut:"actif",note:"12 entrées aujourd'hui"}],
+  fil:[
+   {t:"2026-12-14T23:00",type:"Observation",fait:"BTC : bougie 1 h fermée, volume sous la moyenne.",why:"Pas de cassure franche, Scout ne propose rien."},
+   {t:"2026-12-14T22:00",type:"Contrôle de risque",fait:"Shield : risque cumulé crypto 4,1 % (plafond 9 %).",res:"validé"},
+   {t:"2026-12-14T19:00",type:"Ordre simulé",fait:"SOL : position démo de 250 € ouverte, levier ×2.",why:"Tendance haussière + cassure du plus haut 24 h avec volume élevé."},
+   {t:"2026-12-14T14:00",type:"Erreur",fait:"Connexion Capital.com refusée une fois, réessai réussi.",why:"Coupure courte côté courtier, rien à faire."}]},
+ {id:"libre1",vide:true},{id:"libre2",vide:true},{id:"libre3",vide:true}
+];
+let data=AGENTS, sel="trading", filt="Tout", isDemo=true;
+const dl=()=>isDemo?'<span class="demo">Démo</span>':"";
+const ST={actif:["ok","Actif"],pause:["warn","En pause"],erreur:["bad","En erreur"],off:["off","Déconnecté"]};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hm=t=>{const d=new Date(t);return isNaN(d)?esc(t):d.toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})};
+const st=s=>`<span class="pill ${ST[s]?.[0]||"off"}">● ${ST[s]?.[1]||esc(s)}</span>`;
+
+/* ---------- QG isométrique ---------- */
+const cv=document.getElementById("map"),g=cv.getContext("2d"),W=720,H=500;g.scale(2,2);
+const TW=40,TH=20,OX=332,OY=118,FX=18,FY=14;
+const iso=(x,y,z=0)=>[OX+(x-y)*TW/2,OY+(x+y)*TH/2-z];
+const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16);const f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+function poly(pts,c){g.fillStyle=c;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill()}
+function box(x,y,z,w,d,h,c,a=1){g.globalAlpha=a;
+ poly([iso(x,y+d,z+h),iso(x+w,y+d,z+h),iso(x+w,y+d,z),iso(x,y+d,z)],shade(c,.82));
+ poly([iso(x+w,y,z+h),iso(x+w,y+d,z+h),iso(x+w,y+d,z),iso(x+w,y,z)],shade(c,.66));
+ poly([iso(x,y,z+h),iso(x+w,y,z+h),iso(x+w,y+d,z+h),iso(x,y+d,z+h)],c);g.globalAlpha=1}
+const flat=(x,y,w,d,c,z=0.5)=>poly([iso(x,y,z),iso(x+w,y,z),iso(x+w,y+d,z),iso(x,y+d,z)],c);
+const ZONES=[{x:1,y:1.4,w:8.2,d:5.6},{x:10,y:1.4,w:7.4,d:5.6},{x:1,y:8,w:8.2,d:5.2},{x:10,y:8,w:4.4,d:5.2}];
+const CAFE={x:15,y:8,w:2.4,d:5.2};
+const SKIN=["#f1c27d","#c68642","#8d5524","#e0ac69","#ffdbac"],HAIR=["#2b1d16","#5a3a22","#111","#c58a3a","#7a2e1a"];
+const SHIRT=["#4fa3ff","#ff6f59","#2fbf71","#ffb020","#a678f0"];
+/* personnage en pixels : dos (assis) ou face (debout) */
+function guy(ctx,cx,cy,i,back,f,S){const p=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(cx+(a-4)*S),Math.round(cy+(b-(back?12:14))*S),w*S,h*S)};
+ const hr=HAIR[i%5],sk=SKIN[i%5],sh=SHIRT[i%5];
+ if(back){p(2,0,4,1,hr);p(1,1,6,3,hr);p(2,4,4,1,sk);p(1,5,6,5,sh);p(0,6-(f?1:0),1,3,sh);p(7,6-(f?0:1),1,3,sh);p(0,9-(f?1:0),1,1,sk);p(7,9-(f?0:1),1,1,sk);p(1,10,6,2,"#3a3350")}
+ else{p(2,0,4,1,hr);p(1,1,6,2,hr);p(1,3,6,3,sk);p(1,3,1,1,hr);p(6,3,1,1,hr);p(2,4,1,1,"#222");p(5,4,1,1,"#222");p(1,6,6,4,sh);p(0,7,1,3,sh);p(7,7,1,3,sh);p(0,10,1,1,sk);p(7,10,1,1,sk);p(2,10,4,1,"#3a3350");p(2,11,1,3,"#3a3350");p(5,11,1,3,"#3a3350");p(1,13+0,2,1,"#222");p(5,13,2,1,"#222")}}
+function label(txt,x,y,col){const L=Math.min(1.9,Math.max(1,560/(cv.clientWidth||720)));g.font=`600 ${10*L}px Inter,system-ui,sans-serif`;const w=g.measureText(txt).width+12*L,h=15*L;
+ g.fillStyle="rgba(18,13,24,.85)";g.beginPath();g.roundRect(x-w/2,y-h-1,w,h,4);g.fill();
+ if(col){g.fillStyle=col;g.fillRect(x-w/2+4*L,y-11*L,5*L,5*L)}g.fillStyle="#fff";g.textAlign="center";g.fillText(txt,x+(col?3*L:0),y-5*L)}
+let seats=[];
+function setup(){seats=[];data.slice(0,4).forEach((a,z)=>{if(a.vide)return;const Z=ZONES[z],per=Math.max(1,Math.floor((Z.w-.4)/1.55));
+ let cafe=0;(a.equipe||[{nom:a.nom,statut:a.statut}]).forEach((m,i)=>{const on=a.statut==="actif"&&m.statut!=="pause";
+  if(!on&&cafe<3){seats.push({z,i,m,cafe:true,x:CAFE.x+.6+cafe*.6,y:CAFE.y+2.4+cafe*.9});cafe++;return}
+  const k=seats.filter(s=>s.z===z&&!s.cafe).length,col=k%per,row=Math.floor(k/per);
+  seats.push({z,i,m,on,x:Z.x+.45+col*1.6,y:Z.y+1.4+row*2.4})})})}
+let clouds=[[60,40,1],[520,70,.7],[300,24,.5],[640,30,.9]];
+function scene(t){
+ g.fillStyle="#cdb9f2";g.fillRect(0,0,W,H);g.fillStyle="#e7b9dc";g.fillRect(0,H*.72,W,H*.28);g.fillStyle="#f1cbe4";g.fillRect(0,H*.86,W,H*.14);
+ clouds.forEach(c=>{const x=((c[0]+t*.08*c[2])%(W+120))-60;g.fillStyle="rgba(255,255,255,.85)";g.fillRect(x,c[1],56,10);g.fillRect(x+10,c[1]-8,30,8);g.fillRect(x+40,c[1]+4,30,8)});
+ /* île + sol */
+ box(0,0,-34,FX,FY,10,"#8a5a3c");box(0,0,-24,FX,FY,24,"#5fbf5a");
+ for(let y=0;y<FY;y++)for(let x=0;x<FX;x++)flat(x,y,1,1,(x+y)%2?"#f3e6d1":"#ead9bf",0);
+ /* zones (moquette) */
+ data.slice(0,4).forEach((a,z)=>{const Z=ZONES[z];flat(Z.x,Z.y,Z.w,Z.d,a.vide?"rgba(120,100,140,.10)":a.couleur+"38");
+  if(a.vide){g.setLineDash([5,4]);g.strokeStyle="rgba(110,90,130,.6)";g.lineWidth=1.5;g.beginPath();[iso(Z.x,Z.y,.5),iso(Z.x+Z.w,Z.y,.5),iso(Z.x+Z.w,Z.y+Z.d,.5),iso(Z.x,Z.y+Z.d,.5)].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.stroke();g.setLineDash([])}
+  if(a.id===sel){g.strokeStyle="#ff6f59";g.lineWidth=3;g.beginPath();[iso(Z.x-.15,Z.y-.15,.6),iso(Z.x+Z.w+.15,Z.y-.15,.6),iso(Z.x+Z.w+.15,Z.y+Z.d+.15,.6),iso(Z.x-.15,Z.y+Z.d+.15,.6)].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.stroke()}});
+ flat(CAFE.x,CAFE.y,CAFE.w,CAFE.d,"#c9925a40");
+ /* murs + fenêtres */
+ box(0,-.4,0,FX,.4,86,"#f7f1ff");box(-.4,-.4,0,.4,FY+.4,86,"#efe6fb");
+ for(let x=10.6;x<17;x+=2.2)poly([iso(x,0,38),iso(x+1.5,0,38),iso(x+1.5,0,70),iso(x,0,70)],"#bfe3ff");
+ for(let y=8.6;y<13.5;y+=2.2)poly([iso(0,y,38),iso(0,y+1.5,38),iso(0,y+1.5,70),iso(0,y,70)],"#b3d9f7");
+ /* écran mural du trading */
+ const tz=data.findIndex(a=>a.id==="trading");if(tz>=0&&tz<4){const Z=ZONES[tz];if(Z.y<2){const x0=Z.x+1.6,x1=Z.x+5.6;
+  poly([iso(x0,0,30),iso(x1,0,30),iso(x1,0,70),iso(x0,0,70)],"#1c1726");g.strokeStyle="#4fd08a";g.lineWidth=1.5;g.beginPath();
+  for(let k=0;k<=20;k++){const x=x0+.2+k*(x1-x0-.4)/20,z=40+12*Math.sin(k*.7+t*.02)+k*.6;const p=iso(x,0,z);k?g.lineTo(...p):g.moveTo(...p)}g.stroke()}}
+ /* objets, triés par profondeur */
+ const items=[];
+ data.slice(0,4).forEach((a,z)=>{const Z=ZONES[z];if(a.vide){for(let k=0;k<3;k++){const x=Z.x+.6+k*(Z.w-1.6)/2;items.push({k:x+Z.y+2,f:()=>box(x,Z.y+1.6,0,1.2,.7,16,"#c49a6c",.35)})}
+   items.push({k:99,f:()=>{const c=iso(Z.x+Z.w/2,Z.y+Z.d/2,40);g.fillStyle="rgba(110,90,130,.55)";g.fillRect(c[0]-10,c[1]-3,20,6);g.fillRect(c[0]-3,c[1]-10,6,20)}})}});
+ seats.forEach(s=>{if(s.cafe){items.push({k:s.x+s.y,f:()=>{const p=iso(s.x,s.y,0);guy(g,p[0],p[1],s.i,false,0,2)}});return}
+  const x=s.x,y=s.y;items.push({k:x+y-.5,f:()=>{box(x-.1,y-1,0,1.3,.75,16,"#b9824f");box(x+.25,y-.95,16,.7,.1,13,"#2e2a3d");
+   poly([iso(x+.3,y-.85,18),iso(x+.9,y-.85,18),iso(x+.9,y-.85,28),iso(x+.3,y-.85,28)],s.on?((t/18+s.i)%5<2.5?"#6ff0b0":"#4fd08a"):"#4a4458");
+   box(x+.4,y-.55,16,.5,.15,1.5,"#ddd")}});
+  items.push({k:x+y+.2,f:()=>{box(x+.2,y+.05,0,.6,.5,10,"#3a3350");const p=iso(x+.55,y+.1,6);guy(g,p[0],p[1],s.i,true,s.on&&((t/10+s.i*3|0)%2),2)}})});
+ /* café */
+ items.push({k:CAFE.x+CAFE.y+1,f:()=>{box(CAFE.x+.2,CAFE.y+.3,0,2,.8,20,"#7a4a2e");box(CAFE.x+.4,CAFE.y+.4,20,.5,.4,14,"#2e2a3d");box(CAFE.x+1.3,CAFE.y+.45,20,.3,.3,6,"#fff")}});
+ /* plantes */
+ [[.4,.2],[9.3,.2],[17.2,.2],[.3,7.2],[9.4,7.4],[17.2,13.1],[9.4,13.1]].forEach(([x,y])=>items.push({k:x+y+.5,f:()=>{box(x,y,0,.5,.5,10,"#b5643a");box(x-.05,y-.05,10,.6,.6,10,"#3e9b4f");box(x+.08,y+.08,20,.35,.35,8,"#5cc46a")}}));
+ items.sort((a,b)=>a.k-b.k).forEach(o=>o.f());
+ /* étiquettes */
+ seats.forEach(s=>{const p=iso(s.x+(s.cafe?0:.55),s.y,s.cafe?36:42);label(s.m.nom||"Agent",p[0],p[1],SHIRT[s.i%5])});
+ data.slice(0,4).forEach((a,z)=>{if(a.vide||!(a.alertes||[]).length&&a.statut!=="erreur")return;if((t/25|0)%2&&!still)return;
+  const Z=ZONES[z],p=iso(Z.x+Z.w-.8,Z.y+.2,96);g.fillStyle="#ff4d3d";g.beginPath();g.arc(p[0],p[1],9,0,7);g.fill();g.fillStyle="#fff";g.font="700 13px Inter";g.textAlign="center";g.fillText("!",p[0],p[1]+5)})}
+function draw(t){scene(t)}
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;let T=0;
+function loop(){draw(T++);if(!still)requestAnimationFrame(loop)}
+cv.addEventListener("click",e=>{const b=cv.getBoundingClientRect(),cx=(e.clientX-b.left)*W/b.width,cy=(e.clientY-b.top)*H/b.height;
+ const u=(cx-OX)/(TW/2),v=(cy-OY)/(TH/2),x=(u+v)/2,y=(v-u)/2;
+ const r=ZONES.findIndex(Z=>x>=Z.x-.3&&x<=Z.x+Z.w+.3&&y>=Z.y-.3&&y<=Z.y+Z.d+.3);if(r>=0&&data[r]){sel=data[r].id;filt="Tout";render();if(still)draw(T)}});
+
+/* ---------- textes ---------- */
+function tags(){document.getElementById("tags").innerHTML=data.slice(0,4).map((a,r)=>{const Z=ZONES[r],p=iso(Z.x+Z.w/2,Z.y+Z.d/2,a.vide?70:110);
+ return`<div class="tag${a.id===sel?" sel":""}" style="left:${p[0]/W*100}%;top:${p[1]/H*100}%">${a.vide?"Pièce libre":`<i style="background:${esc(a.couleur)}"></i>${esc(a.nom)}`}</div>`}).join("")}
+function avatar(i){const c=document.createElement("canvas");c.width=16;c.height=16;guy(c.getContext("2d"),8,15,i,false,0,1);return c.toDataURL()}
+function summary(){const act=data.filter(a=>!a.vide);const al=act.reduce((n,a)=>n+(a.alertes||[]).length,0);
+ document.getElementById("sum").innerHTML=`<div><b>${act.length}</b>agent${act.length>1?"s":""}</div><div><b>${act.filter(a=>a.statut==="actif").length}</b>actif${act.length>1?"s":""}</div><div><b class="${al?"bad":""}">${al}</b>alerte${al>1?"s":""}</div><div><b>${data.length-act.length}</b>pièces libres</div>`}
+function detail(){const a=data.find(x=>x.id===sel),el=document.getElementById("detail");
+ if(!a||a.vide){el.innerHTML=`<div class="empty"><h2>Pièce libre</h2><p class="sub">Elle attend ton prochain agent.</p><ol class="steps"><li>Choisis ce que l'agent doit faire (veille, contenu, clients…).</li><li>On écrit son rôle et ses règles.</li><li>Il envoie ses 5 infos au QG : statut, dernière action, résultat, alertes, coût.</li></ol></div>`;return}
+ el.innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:start"><h2>${esc(a.nom)}</h2>${st(a.statut)}</div>
+ <p class="sub">${esc(a.pole)} · ${esc(a.role)}</p>
+ <dl class="facts"><div><dt>Dernière action</dt><dd style="font-size:15px">${esc(a.derniere)}</dd><dt style="margin-top:2px">${hm(a.quand)}</dt></div>
+ <div><dt>${esc(a.resLabel||"Résultat")}</dt><dd>${esc(a.resultat)}${dl()}</dd></div>
+ <div><dt>Coût</dt><dd>${esc(a.cout)}</dd><dt>${esc(a.coutNote||"")}</dt></div></dl>
+ ${a.equipe?`<h3 style="font-size:18px;margin:0 0 8px">L'équipe dans la pièce</h3><ul class="team">${a.equipe.map((m,i)=>`<li><img class="av" alt="" src="${avatar(i)}"><div><b>${esc(m.nom)}</b><small>${esc(m.role)} — ${esc(m.note)}</small></div>${st(m.statut)}</li>`).join("")}</ul>`:""}
+ ${a.lien?`<p style="margin:14px 0 0"><a href="${esc(a.lien)}" style="color:var(--acc);font-weight:700">Voir le suivi détaillé →</a></p>`:""}
+ <div class="alerts${(a.alertes||[]).length?" has":""}"><b>Alertes</b>${(a.alertes||[]).length?a.alertes.map(x=>`<p class="bad">⚠ ${esc(x)}</p>`).join(""):`<p class="ok">Rien à signaler.</p>`}</div>`}
+function feed(){const a=data.find(x=>x.id===sel),list=(a&&a.fil)||[];const types=["Tout",...new Set(list.map(f=>f.type))];
+ if(!types.includes(filt))filt="Tout";
+ document.getElementById("feedf").innerHTML=types.map(t=>`<button class="chip" aria-pressed="${t===filt}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+ const items=list.filter(f=>filt==="Tout"||f.type===filt);
+ document.getElementById("feed").innerHTML=items.length?items.map(f=>`<li class="feedi"><div class="meta">${hm(f.t)} · ${esc(f.type)}${f.res?` · <span class="${f.res==="validé"?"ok":f.res==="refusé"?"bad":"warn"}">${esc(f.res)}</span>`:""} ${dl()}</div>
+ <p class="fact"><b style="font-size:12px;color:var(--mute)">Fait reçu</b><br>${esc(f.fait)}</p>${f.why?`<p class="why"><b>Explication de Claude</b>${esc(f.why)}</p>`:""}</li>`).join(""):`<li class="sub">${a&&!a.vide?"Aucun événement de ce type. Choisis « Tout » pour tout revoir.":"Pas encore d'activité : cette pièce n'a pas d'agent."}</li>`}
+document.getElementById("feedf").addEventListener("click",e=>{const b=e.target.closest("button");if(b){filt=b.dataset.t;feed()}});
+function render(){tags();summary();detail();feed()}
+
+/* ---------- données collées ---------- */
+const ta=document.getElementById("json");ta.value=JSON.stringify(AGENTS,null,1);
+document.getElementById("apply").addEventListener("click",()=>{const m=document.getElementById("jmsg");
+ try{const d=JSON.parse(ta.value);if(!Array.isArray(d))throw 0;data=d.slice(0,4);while(data.length<4)data.push({id:"libre"+data.length,vide:true});
+  sel=(data.find(a=>!a.vide)||data[0]).id;setup();render();if(still)draw(T);m.textContent="QG mis à jour.";m.className="ok"}
+ catch(_){m.textContent="Le texte n'est pas un JSON valide (une liste d'agents).";m.className="bad"}});
+
+setup();render();loop();
+const mt=document.getElementById("modetxt");
+function useData(j){const list=Array.isArray(j)?j:j.agents;if(!Array.isArray(list))throw 0;data=list.slice(0,4);while(data.length<4)data.push({id:"libre"+data.length,vide:true});
+ if(!data.some(a=>a.id===sel))sel=(data.find(a=>!a.vide)||data[0]).id;isDemo=!!j.demo;setup();render();if(still)draw(T)}
+async function live(){try{const r=await fetch("status.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();useData(j);
+ const d=new Date(j.maj),age=(Date.now()-d)/36e5;
+ mt.textContent=isDemo?"Aucun ordre réel. Le fichier de statut contient encore des données « Démo ».":`Aucun ordre réel. Dernière mise à jour des agents : ${hm(j.maj)}${age>2?" — ⚠ plus de 2 h, un agent est peut-être arrêté.":""}`}
+ catch(_){mt.textContent="Aucun ordre réel. Données « Démo » : le fichier de statut des agents n'a pas pu être lu."}}
+live();setInterval(live,60000);
+const stg=document.getElementById("stage");stg.scrollLeft=(stg.scrollWidth-stg.clientWidth)*.35;
+}
+</script>
+</body>
+</html>

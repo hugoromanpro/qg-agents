@@ -45,6 +45,17 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
 </div></header>
 
 <style>
+.panne{padding:4px 0 8px}
+.panne[hidden]{display:none}
+.panne .box{background:var(--bad);color:#fff;border-radius:14px;padding:18px 22px;border:3px solid #fff3;display:grid;gap:6px}
+.panne h2{font-size:clamp(22px,4vw,32px);color:#fff}
+.panne p{margin:0;max-width:75ch}
+.panne .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.panne ul{margin:2px 0 0;padding-left:20px}
+</style>
+<section class="panne" id="panne" hidden aria-live="assertive"><div class="wrap"></div></section>
+
+<style>
 .hq{padding:8px 0 24px}
 .stage{background:#cdb9f2;border-radius:16px;overflow-x:auto;scrollbar-width:thin}
 .inner{position:relative;min-width:640px}
@@ -93,6 +104,24 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
   <ol id="feed" style="list-style:none;margin:0;padding:0;display:grid;gap:10px"></ol>
  </aside>
 </div></section>
+
+<style>
+.rap{padding:0 0 32px}
+.rap .card{display:grid;gap:14px}
+.rap .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:start}
+.rap .head h2{font-size:24px}
+.rap dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;margin:0}
+.rap dl div{border-top:2px solid var(--line);padding-top:6px}
+.rap dt{font-size:13px;color:var(--mute)}
+.rap dd{margin:2px 0 0;font-weight:700}
+.rap ul{margin:0;padding-left:20px}
+.rap li{margin:4px 0}
+.rap .foot{font-size:13px;color:var(--mute);margin:0}
+.rap .v-ok{color:var(--ok)}.rap .v-attention{color:var(--warn)}.rap .v-panne{color:var(--bad)}
+</style>
+<section class="rap"><div class="wrap"><article class="card" id="rapport" aria-live="polite"></article></div></section>
+
+
 
 <style>
 .feedi{border-left:3px solid var(--line);padding:4px 0 4px 12px}
@@ -185,6 +214,7 @@ function scene(t){
  for(let y=0;y<FY;y++)for(let x=0;x<FX;x++)flat(x,y,1,1,(x+y)%2?"#f3e6d1":"#ead9bf",0);
  /* zones (moquette) */
  data.slice(0,4).forEach((a,z)=>{const Z=ZONES[z];flat(Z.x,Z.y,Z.w,Z.d,a.vide?"rgba(120,100,140,.10)":a.couleur+"38");
+  if(a.id==="controle"){flat(Z.x+.6,Z.y+3.2,Z.w-3.1,2.3,"rgba(48,92,160,.62)",.55);flat(Z.x+.9,Z.y+3.45,Z.w-3.7,1.8,"rgba(170,205,246,.6)",.6);flat(Z.x+1.2,Z.y+3.7,Z.w-4.3,1.3,"rgba(48,92,160,.5)",.65)}
   if(a.vide){g.setLineDash([5,4]);g.strokeStyle="rgba(110,90,130,.6)";g.lineWidth=1.5;g.beginPath();[iso(Z.x,Z.y,.5),iso(Z.x+Z.w,Z.y,.5),iso(Z.x+Z.w,Z.y+Z.d,.5),iso(Z.x,Z.y+Z.d,.5)].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.stroke();g.setLineDash([])}
   if(a.id===sel){g.strokeStyle="#ff6f59";g.lineWidth=3;g.beginPath();[iso(Z.x-.15,Z.y-.15,.6),iso(Z.x+Z.w+.15,Z.y-.15,.6),iso(Z.x+Z.w+.15,Z.y+Z.d+.15,.6),iso(Z.x-.15,Z.y+Z.d+.15,.6)].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.stroke()}});
  flat(CAFE.x,CAFE.y,CAFE.w,CAFE.d,"#c9925a40");
@@ -203,12 +233,41 @@ function scene(t){
  seats.forEach(s=>{if(s.cafe){items.push({k:s.x+s.y,f:()=>{const p=iso(s.x,s.y,0);guy(g,p[0],p[1],s.i,false,0,2)}});return}
   const x=s.x,y=s.y;items.push({k:x+y-.5,f:()=>{box(x-.1,y-1,0,1.3,.75,16,"#b9824f");box(x+.25,y-.95,16,.7,.1,13,"#2e2a3d");
    poly([iso(x+.3,y-.85,18),iso(x+.9,y-.85,18),iso(x+.9,y-.85,28),iso(x+.3,y-.85,28)],s.on?((t/18+s.i)%5<2.5?"#6ff0b0":"#4fd08a"):"#4a4458");
-   box(x+.4,y-.55,16,.5,.15,1.5,"#ddd")}});
+   box(x+.4,y-.55,16,.5,.15,1.5,"#ddd");
+   if(data[s.z]&&data[s.z].id==="controle"){
+    box(x+.95,y-.5,16,.2,.2,3.5,"#fff");box(x+.97,y-.48,19,.16,.16,.8,"#7a4a2e");                       /* tasse de café */
+    if(!still&&s.on){g.fillStyle="rgba(255,255,255,.55)";const q=iso(x+1.05,y-.4,23+((t/6+s.i*4)%9));g.fillRect(q[0],q[1],1.6,3)}
+    box(x+.85,y-.84,24,.14,.02,4,"#ffe066");                                                             /* post-it */
+    box(x-.05,y-.78,16,.24,.24,3,"#b5643a");box(x-.09,y-.82,19,.32,.32,4,"#5cc46a")}                      /* mini plante */
+   }});
   items.push({k:x+y+.2,f:()=>{box(x+.2,y+.05,0,.6,.5,10,"#3a3350");const p=iso(x+.55,y+.1,6);guy(g,p[0],p[1],s.i,true,s.on&&((t/10+s.i*3|0)%2),2)}})});
  /* café */
  items.push({k:CAFE.x+CAFE.y+1,f:()=>{box(CAFE.x+.2,CAFE.y+.3,0,2,.8,20,"#7a4a2e");box(CAFE.x+.4,CAFE.y+.4,20,.5,.4,14,"#2e2a3d");box(CAFE.x+1.3,CAFE.y+.45,20,.3,.3,6,"#fff")}});
  /* plantes */
  [[.4,.2],[9.3,.2],[17.2,.2],[.3,7.2],[9.4,7.4],[17.2,13.1],[9.4,13.1]].forEach(([x,y])=>items.push({k:x+y+.5,f:()=>{box(x,y,0,.5,.5,10,"#b5643a");box(x-.05,y-.05,10,.6,.6,10,"#3e9b4f");box(x+.08,y+.08,20,.35,.35,8,"#5cc46a")}}));
+ const cz=data.findIndex(a=>a.id==="controle");
+ if(cz>=0&&cz<4&&!data[cz].vide){const Z=ZONES[cz],X0=Z.x,Y0=Z.y;
+  /* meuble bas contre le mur : livres, trophée, cadre photo, plante */
+  items.push({k:X0+.4,f:()=>{box(X0+.4,.15,0,3.6,.55,22,"#a9744a");box(X0+.4,.15,22,3.6,.55,1.5,"#c08a5b");
+   ["#e0524a","#3f8fe0","#f2b134","#4fb477","#a678f0"].forEach((c,k)=>box(X0+.6+k*.17,.28,23.5,.14,.34,9+(k%3)*2,c));
+   box(X0+1.75,.3,23.5,.34,.34,3,"#b8902a");box(X0+1.85,.4,26.5,.14,.14,6,"#e8c547");box(X0+1.77,.32,32.5,.3,.3,4,"#f6dc6a");
+   box(X0+2.45,.42,23.5,.5,.07,10,"#fffaf0");box(X0+2.53,.47,25,.34,.02,6.5,"#7fb7ff");
+   box(X0+3.3,.28,23.5,.34,.34,5,"#b5643a");box(X0+3.25,.23,28.5,.44,.44,7,"#3e9b4f")}});
+  /* canapé le long du côté droit */
+  items.push({k:X0+Z.w+Y0+3.8,f:()=>{const sx=X0+Z.w-1.65,sy=Y0+3.35;
+   box(sx+.95,sy,0,.35,2.3,26,"#6a4d96");box(sx,sy,0,.95,2.3,10,"#7b5ea7");
+   box(sx,sy-.2,0,.95,.3,17,"#6a4d96");box(sx,sy+2.2,0,.95,.3,17,"#6a4d96");
+   box(sx+.12,sy+.35,10,.7,.75,3,"#ff8f6b");box(sx+.12,sy+1.2,10,.7,.75,3,"#ffd166")}});
+  /* lampe sur pied + halo chaud */
+  flat(X0+Z.w-1.8,Y0+.7,2,2,"rgba(255,214,140,.20)",.7);flat(X0+Z.w-1.45,Y0+1.05,1.3,1.3,"rgba(255,214,140,.22)",.75);
+  items.push({k:X0+Z.w-.6+Y0+1.1,f:()=>{const lx=X0+Z.w-.8,ly=Y0+1.25;box(lx-.15,ly-.15,0,.42,.42,3,"#4a3d33");box(lx,ly,3,.12,.12,42,"#6b5a4a");
+   box(lx-.22,ly-.22,45,.56,.56,12,"#ffd58a");box(lx-.1,ly-.1,57,.32,.32,2,"#fff1c9")}});
+  /* chat endormi sur le tapis */
+  items.push({k:X0+3.2+Y0+4.2,f:()=>{const p=iso(X0+3.4,Y0+4.3,1),S=2,r=(c,a,b,w,h)=>{g.fillStyle=c;g.fillRect(Math.round(p[0]+(a-6)*S),Math.round(p[1]+(b-5)*S),w*S,h*S)};
+   const O="#e8913a",D="#b96a22",Wt="#fff1de";r(O,1,2,8,4);r(D,2,2,1,3);r(D,4,2,1,3);r(D,6,2,1,3);r(O,8,1,4,4);r(O,8,0,1,1);r(O,11,0,1,1);r(Wt,9,3,2,1);r("#3a2a1a",9,2,1,1);r("#3a2a1a",11,2,1,1);
+   const w=still?0:Math.round(Math.sin(t/14)*1);r(O,0,4+w,2,1);r(D,-1,5+w,2,1);
+   if(!still){const a=((t/40)%3)/3;g.globalAlpha=1-a;g.fillStyle="#fff";g.font="700 9px Inter";g.textAlign="left";g.fillText("z",p[0]+12+a*6,p[1]-8-a*12);g.fillText("z",p[0]+19+a*6,p[1]-17-a*12);g.globalAlpha=1}}});
+ }
  items.sort((a,b)=>a.k-b.k).forEach(o=>o.f());
  /* étiquettes */
  seats.forEach(s=>{const p=iso(s.x+(s.cafe?0:.55),s.y,s.cafe?36:42);label(s.m.nom||"Agent",p[0],p[1],SHIRT[s.i%5])});
@@ -244,7 +303,26 @@ function feed(){const a=data.find(x=>x.id===sel),list=(a&&a.fil)||[];const types
  document.getElementById("feed").innerHTML=items.length?items.map(f=>`<li class="feedi"><div class="meta">${hm(f.t)} · ${esc(f.type)}${f.res?` · <span class="${f.res==="validé"?"ok":f.res==="refusé"?"bad":"warn"}">${esc(f.res)}</span>`:""} ${dl()}</div>
  <p class="fact"><b style="font-size:12px;color:var(--mute)">Fait reçu</b><br>${esc(f.fait)}</p>${f.why?`<p class="why"><b>Explication de Claude</b>${esc(f.why)}</p>`:""}</li>`).join(""):`<li class="sub">${a&&!a.vide?"Aucun événement de ce type. Choisis « Tout » pour tout revoir.":"Pas encore d'activité : cette pièce n'a pas d'agent."}</li>`}
 document.getElementById("feedf").addEventListener("click",e=>{const b=e.target.closest("button");if(b){filt=b.dataset.t;feed()}});
-function render(){tags();summary();detail();feed()}
+
+function panneau(){const el=document.getElementById("panne"),box=el.firstElementChild;
+ const l=data.filter(a=>a&&a.panne);
+ if(!l.length){el.hidden=true;box.innerHTML="";return}
+ el.hidden=false;
+ box.innerHTML=l.map(a=>`<div class="box" role="alert"><span class="k">Panne · ${esc(a.nom)}${a.panne.depuis?" · depuis le "+hm(a.panne.depuis):""}</span>
+ <h2>${esc(a.panne.titre)}</h2><p>${esc(a.panne.detail||"")}</p>
+ ${(a.panne.autres||[]).length?`<p><b>Autres problèmes :</b></p><ul>${a.panne.autres.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+ ${a.panne.conseil?`<p><b>Que faire :</b> ${esc(a.panne.conseil)}</p>`:""}</div>`).join("")}
+function rapportSoir(){const a=data.find(x=>x.id===sel),el=document.getElementById("rapport"),r=a&&a.rapport;
+ if(!a||a.vide){el.innerHTML=`<div class="head"><h2>Rapport du soir</h2></div><p class="sub" style="margin:0">Pas de rapport : cette pièce n'a pas encore d'agent.</p>`;return}
+ if(a.rapportDans){const c=data.find(x=>x.id===a.rapportDans);
+  el.innerHTML=`<div class="head"><h2>Rapport du soir</h2></div><p class="sub" style="margin:0">Le rapport de ${esc(a.nom)} est écrit par ${c?esc(c.nom):"son agent de contrôle"}. <button class="chip" id="vers" data-id="${esc(a.rapportDans)}">Ouvrir son bureau</button></p>`;
+  const b=document.getElementById("vers");if(b)b.onclick=()=>{sel=b.dataset.id;filt="Tout";render();if(still)draw(T)};return}
+ if(!r){el.innerHTML=`<div class="head"><h2>Rapport du soir</h2></div><p class="sub" style="margin:0">Pas encore de rapport pour ${esc(a.nom)}. Le premier arrive ce soir vers 22 h, heure de Paris.</p>`;return}
+ el.innerHTML=`<div class="head"><h2>Rapport du soir · ${esc(r.sujet||a.nom)} · ${esc(r.date)}</h2><span class="pill v-${esc(r.verdict)}">● ${esc(r.titre)}</span></div>
+ <dl>${(r.lignes||[]).map(x=>`<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join("")}</dl>
+ ${(r.notes||[]).length?`<ul>${r.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+ <p class="foot">Écrit par ${esc(a.nom)} : un programme à règles fixes, sans IA, qui lit le journal. Généré le ${hm(r.genere)}.${isDemo?" Données « Démo ».":""}</p>`}
+function render(){tags();summary();detail();feed();panneau();rapportSoir()}
 
 /* ---------- données collées ---------- */
 const ta=document.getElementById("json");ta.value=JSON.stringify(AGENTS,null,1);
@@ -259,7 +337,7 @@ function useData(j){const list=Array.isArray(j)?j:j.agents;if(!Array.isArray(lis
  if(!data.some(a=>a.id===sel))sel=(data.find(a=>!a.vide)||data[0]).id;isDemo=!!j.demo;setup();render();if(still)draw(T)}
 async function live(){try{const r=await fetch("status.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();useData(j);
  const d=new Date(j.maj),age=(Date.now()-d)/36e5;
- mt.textContent=isDemo?"Aucun ordre réel. Le fichier de statut contient encore des données « Démo ».":`Aucun ordre réel. Dernière mise à jour des agents : ${hm(j.maj)}${age>2?" — ⚠ plus de 2 h, un agent est peut-être arrêté.":""}`}
+ mt.textContent=isDemo?"Aucun ordre réel. Le fichier de statut contient encore des données « Démo ».":`Aucun ordre réel. Dernière mise à jour des agents : ${hm(j.maj)}${age>4?` — ⚠ le contrôleur n'a rien envoyé depuis ${Math.floor(age)} h : il est peut-être arrêté.`:""}`}
  catch(_){mt.textContent="Aucun ordre réel. Données « Démo » : le fichier de statut des agents n'a pas pu être lu."}}
 live();setInterval(live,60000);
 const stg=document.getElementById("stage");stg.scrollLeft=(stg.scrollWidth-stg.clientWidth)*.35;

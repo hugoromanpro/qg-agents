@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-15T22:53:32+01:00",
+  "maj": "2026-12-15T23:08:44+01:00",
   "demo": false,
   "agents": [
     {
@@ -45,7 +45,7 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "71 lignes sur 24 h"
+          "note": "66 lignes sur 24 h"
         }
       ],
       "fil": [
@@ -122,8 +122,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 22:53 : tout va bien",
-      "quand": "2026-12-15T22:53",
+      "derniere": "Contrôle de 23:08 : tout va bien",
+      "quand": "2026-12-15T23:08",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -134,7 +134,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 22:53"
+          "note": "dernier contrôle à 23:08"
         },
         {
           "nom": "Réparateur",
@@ -150,6 +150,11 @@
         }
       ],
       "fil": [
+        {
+          "t": "2026-12-15T23:08",
+          "type": "Rapport",
+          "fait": "Rapport du soir écrit : Tout va bien."
+        },
         {
           "t": "2026-12-15T13:11",
           "type": "Observation",
@@ -173,13 +178,13 @@
       ],
       "rapport": {
         "date": "15/12/2026",
-        "genere": "2026-12-15T09:53",
+        "genere": "2026-12-15T23:08",
         "verdict": "ok",
         "titre": "Tout va bien",
         "lignes": [
           {
             "k": "Passages de l'agent (24 h)",
-            "v": "17 (écart le plus long : 2 h 33)"
+            "v": "11 (écart le plus long : 2 h 33)"
           },
           {
             "k": "Signaux complets (4 sur 4)",
@@ -199,7 +204,7 @@
           },
           {
             "k": "Signaux manqués / rattrapés",
-            "v": "1 / 0"
+            "v": "3 / 0"
           },
           {
             "k": "Erreurs",
@@ -207,12 +212,10 @@
           },
           {
             "k": "Solde démo",
-            "v": "1 000,01 € (+0,00 € sur 24 h)"
+            "v": "990,90 € (-9,11 € sur 24 h)"
           }
         ],
-        "notes": [
-          "Réglé : Le solde est passé de 1000.01 à 10579.45 € à 12:14 sans ordre connu, puis est revenu à 1000.01 € à 13:38."
-        ],
+        "notes": [],
         "sujet": "Bot de trading"
       },
       "etat_controle": {

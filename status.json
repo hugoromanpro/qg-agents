@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-15T09:30:52+01:00",
+  "maj": "2026-12-15T09:53:48+01:00",
   "demo": false,
   "agents": [
     {
@@ -112,8 +112,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 09:30 : tout va bien",
-      "quand": "2026-12-15T09:30",
+      "derniere": "Contrôle de 09:53 : tout va bien",
+      "quand": "2026-12-15T09:53",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -124,7 +124,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 09:30"
+          "note": "dernier contrôle à 09:53"
         },
         {
           "nom": "Réparateur",
@@ -141,6 +141,11 @@
       ],
       "fil": [
         {
+          "t": "2026-12-15T09:53",
+          "type": "Rapport",
+          "fait": "Rapport du soir écrit : Tout va bien."
+        },
+        {
           "t": "2026-12-15T09:30",
           "type": "Rapport",
           "fait": "Rapport du soir écrit : Tout va bien."
@@ -153,7 +158,7 @@
       ],
       "rapport": {
         "date": "15/12/2026",
-        "genere": "2026-12-15T09:30",
+        "genere": "2026-12-15T09:53",
         "verdict": "ok",
         "titre": "Tout va bien",
         "lignes": [

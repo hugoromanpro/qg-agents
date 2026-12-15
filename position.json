@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "maj": "2026-12-15T08:53:49Z",
+ "lecture_ok": true,
+ "erreur": null,
+ "source": "Capital.com (compte démo), lecture seule, aucun ordre",
+ "fx_eur_usd": 1.07411,
+ "positions": [
+  {
+   "cle": "BTCUSD|2026-12-15T06:48:18.853",
+   "marche": "Bitcoin",
+   "epic": "BTCUSD",
+   "sens": "SELL",
+   "taille": 0.006,
+   "entree": 43738.5,
+   "prix_actuel": 44584.05,
+   "prix_lu_a": "2026-12-15T08:53:52.997",
+   "valeur_eur": 244.32,
+   "gain_eur_estime": -4.72,
+   "stop": 51734.68,
+   "stop_garanti": true,
+   "resultat_au_stop_eur": -44.67,
+   "distance_stop_pct": 16.04,
+   "ouverte_le": "2026-12-15T06:48:18Z"
+  }
+ ],
+ "positions_perimees": false,
+ "derniere_lecture_ok": "2026-12-15T08:53:49Z",
+ "fermees": []
+}

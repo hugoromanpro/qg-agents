@@ -1,6 +1,6 @@
 {
  "version": 1,
- "maj": "2026-12-15T22:08:45Z",
+ "maj": "2026-12-15T22:25:48Z",
  "lecture_ok": true,
  "erreur": null,
  "source": "Capital.com (compte démo), lecture seule, aucun ordre",
@@ -13,18 +13,18 @@
    "sens": "SELL",
    "taille": 0.006,
    "entree": 43738.5,
-   "prix_actuel": 45131.7,
-   "prix_lu_a": "2026-12-15T22:08:48.112",
+   "prix_actuel": 45328.2,
+   "prix_lu_a": "2026-12-15T22:25:51.213",
    "valeur_eur": 243.84,
-   "gain_eur_estime": -7.77,
+   "gain_eur_estime": -8.86,
    "stop": 51734.68,
    "stop_garanti": true,
    "resultat_au_stop_eur": -44.58,
-   "distance_stop_pct": 14.63,
+   "distance_stop_pct": 14.13,
    "ouverte_le": "2026-12-15T06:48:18Z"
   }
  ],
  "positions_perimees": false,
- "derniere_lecture_ok": "2026-12-15T22:08:45Z",
+ "derniere_lecture_ok": "2026-12-15T22:25:48Z",
  "fermees": []
 }

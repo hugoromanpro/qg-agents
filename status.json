@@ -1,6 +1,6 @@
 {
-  "maj": "2026-12-14T23:00:00+01:00",
-  "demo": true,
+  "maj": "2026-12-15T09:30:52+01:00",
+  "demo": false,
   "agents": [
     {
       "id": "trading",
@@ -8,79 +8,197 @@
       "pole": "Finance",
       "couleur": "#ff6f59",
       "statut": "actif",
-      "role": "Surveille BTC, ETH et SOL en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
-      "derniere": "Contrôle horaire terminé — aucune entrée",
-      "quand": "2026-12-14T23:00",
-      "resultat": "+18,40 €",
-      "resLabel": "Résultat démo du jour",
+      "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
+      "derniere": "Passage terminé — 1 ordre démo",
+      "quand": "2026-12-15T07:48",
+      "resultat": "+0,01 €",
+      "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
-      "alertes": [
-        "Stop garanti exigé par le courtier sur SOL : vérifier les frais."
-      ],
+      "alertes": [],
       "equipe": [
         {
           "nom": "Scout",
           "role": "Repère les cassures avec volume",
           "statut": "actif",
-          "note": "3 marchés scannés"
+          "note": "meilleur score 24 h : Bitcoin 4/4, Ethereum 3/4, Solana 3/4"
         },
         {
           "nom": "Shield",
           "role": "Contrôle le risque avant chaque ordre",
           "statut": "actif",
-          "note": "Risque crypto 4,1 % / 9 %"
+          "note": "aucun refus sur 24 h"
         },
         {
           "nom": "Taille",
-          "role": "Calcule la taille (250 €, levier ×2)",
+          "role": "Calcule la taille (250 € de valeur, levier ×2)",
           "statut": "actif",
-          "note": "Prêt"
+          "note": "règle fixe"
         },
         {
           "nom": "Pilot",
           "role": "Passe les ordres démo",
-          "statut": "pause",
-          "note": "Attend un signal"
+          "statut": "actif",
+          "note": "1 ordre(s) sur 24 h"
         },
         {
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "12 entrées aujourd'hui"
+          "note": "79 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-14T23:00",
+          "t": "2026-12-15T07:48",
           "type": "Observation",
-          "fait": "BTC : bougie 1 h fermée, volume sous la moyenne.",
-          "why": "Pas de cassure franche, Scout ne propose rien."
+          "fait": "Passage de l'agent : Bitcoin 4/4, Ethereum 2/4, Solana 1/4."
         },
         {
-          "t": "2026-12-14T22:00",
-          "type": "Contrôle de risque",
-          "fait": "Shield : risque cumulé crypto 4,1 % (plafond 9 %).",
-          "res": "validé"
-        },
-        {
-          "t": "2026-12-14T19:00",
+          "t": "2026-12-15T07:48",
           "type": "Ordre simulé",
-          "fait": "SOL : position démo de 250 € ouverte, levier ×2.",
-          "why": "Tendance haussière + cassure du plus haut 24 h avec volume élevé."
+          "fait": "ORDRE_DEMO Bitcoin : SELL Bitcoin prix 44407.45 stop 51734.68 sortie stop-suiveur (4 conditions reunies) taille 0.006 risque 40.97 EUR dealId 00000000-7ae1-b1a8-04a4-93bb0015549e"
+        },
+        {
+          "t": "2026-12-15T01:20",
+          "type": "Observation",
+          "fait": "SIGNAL_MANQUE Solana : signal SELL de la bougie 14/12 22h UTC non vu au passage precedent : trop ancien (1 h) ou prix trop eloigne (signal 55.20, actuel 55.84, ecart 1.17 %) -> aucun ordre"
         },
         {
           "t": "2026-12-14T14:00",
+          "type": "Observation",
+          "fait": "BACKTEST : test sur l'historique termine : voir backtest.txt"
+        },
+        {
+          "t": "2026-12-14T13:57",
+          "type": "Observation",
+          "fait": "BACKTEST : test sur l'historique termine : voir backtest.txt"
+        },
+        {
+          "t": "2026-12-14T13:49",
+          "type": "Observation",
+          "fait": "BACKTEST : test sur l'historique termine : voir backtest.txt"
+        },
+        {
+          "t": "2026-12-13T01:05",
+          "type": "Contrôle de risque",
+          "fait": "REFUSE_PAR_SHIELD Solana : SELL Solana prix 57.08 stop 66.50 sortie stop-suiveur (4 conditions reunies) -> plafond total atteint (13856 EUR)",
+          "res": "refusé"
+        },
+        {
+          "t": "2026-12-12T20:11",
+          "type": "Contrôle de risque",
+          "fait": "REFUSE_PAR_SHIELD Solana : SELL Solana prix 57.38 stop 66.85 sortie stop-suiveur (4 conditions reunies) -> plafond total atteint (13856 EUR)",
+          "res": "refusé"
+        },
+        {
+          "t": "2026-12-12T03:08",
           "type": "Erreur",
-          "fait": "Connexion Capital.com refusée une fois, réessai réussi.",
-          "why": "Coupure courte côté courtier, rien à faire."
+          "fait": "ORDRE_ECHEC Solana : TEST achat 0.1 @ 57.74 stop 48.21 objectif 76.79 -> ordre refuse (code 400) {'errorCode': 'error.vallidation.guaranteed-stop-loss.required'}"
+        },
+        {
+          "t": "2026-12-11T16:37",
+          "type": "Observation",
+          "fait": "PROPOSITION Solana : SELL Solana prix 56.00 stop 56.95 objectif 54.10 (4 conditions reunies) taille 11.3 risque 9.97 EUR [aucun ordre envoye : ORDERS=off]"
         }
       ],
-      "lien": "https://hugoromanpro.github.io/suivis-agent-/"
+      "lien": "https://hugoromanpro.github.io/suivis-agent-/",
+      "rapportDans": "controle"
     },
     {
-      "id": "libre1",
-      "vide": true
+      "id": "controle",
+      "nom": "Agent de contrôle",
+      "pole": "Supervision",
+      "couleur": "#4fa3ff",
+      "statut": "actif",
+      "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
+      "derniere": "Contrôle de 09:30 : tout va bien",
+      "quand": "2026-12-15T09:30",
+      "resultat": "0 panne(s)",
+      "resLabel": "Pannes ouvertes sur le bot de trading",
+      "cout": "0 € / mois",
+      "coutNote": "Programme GitHub Actions, sans IA",
+      "alertes": [],
+      "equipe": [
+        {
+          "nom": "Surveillant",
+          "role": "Lit le journal du bot toutes les heures",
+          "statut": "actif",
+          "note": "dernier contrôle à 09:30"
+        },
+        {
+          "nom": "Réparateur",
+          "role": "Relance un passage manqué (seule réparation permise)",
+          "statut": "pause",
+          "note": "rien à réparer"
+        },
+        {
+          "nom": "Rapporteur",
+          "role": "Écrit le rapport de 22 h",
+          "statut": "actif",
+          "note": "dernier rapport : 15/12/2026"
+        }
+      ],
+      "fil": [
+        {
+          "t": "2026-12-15T09:30",
+          "type": "Rapport",
+          "fait": "Rapport du soir écrit : Tout va bien."
+        },
+        {
+          "t": "2026-12-15T09:30",
+          "type": "Observation",
+          "fait": "Premier contrôle du bot de trading."
+        }
+      ],
+      "rapport": {
+        "date": "15/12/2026",
+        "genere": "2026-12-15T09:30",
+        "verdict": "ok",
+        "titre": "Tout va bien",
+        "lignes": [
+          {
+            "k": "Passages de l'agent (24 h)",
+            "v": "17 (écart le plus long : 2 h 33)"
+          },
+          {
+            "k": "Signaux complets (4 sur 4)",
+            "v": "1"
+          },
+          {
+            "k": "Ordres démo ouverts",
+            "v": "1"
+          },
+          {
+            "k": "Sorties / stops remontés",
+            "v": "0 / 0"
+          },
+          {
+            "k": "Refus du Shield",
+            "v": "0"
+          },
+          {
+            "k": "Signaux manqués / rattrapés",
+            "v": "1 / 0"
+          },
+          {
+            "k": "Erreurs",
+            "v": "0"
+          },
+          {
+            "k": "Solde démo",
+            "v": "1 000,01 € (+0,00 € sur 24 h)"
+          }
+        ],
+        "notes": [
+          "Réglé : Le solde est passé de 1000.01 à 10579.45 € à 12:14 sans ordre connu, puis est revenu à 1000.01 € à 13:38."
+        ],
+        "sujet": "Bot de trading"
+      },
+      "etat_controle": {
+        "pannes": [],
+        "attentions": []
+      }
     },
     {
       "id": "libre2",

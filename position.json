@@ -1,10 +1,10 @@
 {
  "version": 1,
- "maj": "2026-12-16T12:27:34Z",
+ "maj": "2026-12-16T13:02:43Z",
  "lecture_ok": true,
  "erreur": null,
  "source": "Capital.com (compte démo), lecture seule, aucun ordre",
- "fx_eur_usd": 1.06983,
+ "fx_eur_usd": 1.07054,
  "positions": [
   {
    "cle": "BTCUSD|2026-12-15T06:48:18.853",
@@ -13,14 +13,14 @@
    "sens": "SELL",
    "taille": 0.006,
    "entree": 43738.5,
-   "prix_actuel": 44031.45,
-   "prix_lu_a": "2026-12-16T12:27:37.106",
-   "valeur_eur": 245.3,
-   "gain_eur_estime": -1.64,
+   "prix_actuel": 44068.8,
+   "prix_lu_a": "2026-12-16T13:02:46.393",
+   "valeur_eur": 245.14,
+   "gain_eur_estime": -1.85,
    "stop": 51734.68,
    "stop_garanti": true,
-   "resultat_au_stop_eur": -44.85,
-   "distance_stop_pct": 17.49,
+   "resultat_au_stop_eur": -44.82,
+   "distance_stop_pct": 17.4,
    "ouverte_le": "2026-12-15T06:48:18Z"
   },
   {
@@ -30,18 +30,18 @@
    "sens": "SELL",
    "taille": 0.195,
    "entree": 1365.6,
-   "prix_actuel": 1371.18,
-   "prix_lu_a": "2026-12-16T12:27:37.105",
-   "valeur_eur": 248.91,
-   "gain_eur_estime": -1.02,
+   "prix_actuel": 1375.83,
+   "prix_lu_a": "2026-12-16T13:02:46.411",
+   "valeur_eur": 248.75,
+   "gain_eur_estime": -1.86,
    "stop": 1593.07,
    "stop_garanti": true,
-   "resultat_au_stop_eur": -41.46,
-   "distance_stop_pct": 16.18,
+   "resultat_au_stop_eur": -41.43,
+   "distance_stop_pct": 15.79,
    "ouverte_le": "2026-12-16T10:57:06Z"
   }
  ],
  "positions_perimees": false,
- "derniere_lecture_ok": "2026-12-16T12:27:34Z",
+ "derniere_lecture_ok": "2026-12-16T13:02:43Z",
  "fermees": []
 }

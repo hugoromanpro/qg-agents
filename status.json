@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-16T22:23:11+01:00",
+  "maj": "2026-12-16T22:34:05+01:00",
   "demo": false,
   "agents": [
     {
@@ -136,8 +136,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 22:23 : tout va bien",
-      "quand": "2026-12-16T22:23",
+      "derniere": "Contrôle de 22:34 : tout va bien",
+      "quand": "2026-12-16T22:34",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -148,7 +148,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 22:23"
+          "note": "dernier contrôle à 22:34"
         },
         {
           "nom": "Réparateur",
@@ -160,10 +160,15 @@
           "nom": "Rapporteur",
           "role": "Écrit le rapport de 22 h",
           "statut": "actif",
-          "note": "dernier rapport : 15/12/2026"
+          "note": "dernier rapport : 16/12/2026"
         }
       ],
       "fil": [
+        {
+          "t": "2026-12-16T22:34",
+          "type": "Rapport",
+          "fait": "Rapport du soir écrit : Tout va bien."
+        },
         {
           "t": "2026-12-15T23:08",
           "type": "Rapport",
@@ -191,34 +196,34 @@
         }
       ],
       "rapport": {
-        "date": "15/12/2026",
-        "genere": "2026-12-15T23:08",
+        "date": "16/12/2026",
+        "genere": "2026-12-16T22:34",
         "verdict": "ok",
         "titre": "Tout va bien",
         "lignes": [
           {
             "k": "Passages de l'agent (24 h)",
-            "v": "11 (écart le plus long : 2 h 33)"
+            "v": "22 (écart le plus long : 1 h 56)"
           },
           {
             "k": "Signaux complets (4 sur 4)",
-            "v": "1"
+            "v": "8"
           },
           {
             "k": "Ordres démo ouverts",
-            "v": "1"
+            "v": "2"
           },
           {
             "k": "Sorties / stops remontés",
-            "v": "0 / 0"
+            "v": "0 / 2"
           },
           {
             "k": "Refus du Shield",
-            "v": "0"
+            "v": "6"
           },
           {
             "k": "Signaux manqués / rattrapés",
-            "v": "3 / 0"
+            "v": "0 / 0"
           },
           {
             "k": "Erreurs",
@@ -226,7 +231,7 @@
           },
           {
             "k": "Solde démo",
-            "v": "990,90 € (-9,11 € sur 24 h)"
+            "v": "999,53 € (+8,37 € sur 24 h)"
           }
         ],
         "notes": [],

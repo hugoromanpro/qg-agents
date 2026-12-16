@@ -1,10 +1,10 @@
 {
  "version": 1,
- "maj": "2026-12-16T01:48:37Z",
+ "maj": "2026-12-16T02:05:02Z",
  "lecture_ok": true,
  "erreur": null,
  "source": "Capital.com (compte démo), lecture seule, aucun ordre",
- "fx_eur_usd": 1.07607,
+ "fx_eur_usd": 1.07532,
  "positions": [
   {
    "cle": "BTCUSD|2026-12-15T06:48:18.853",
@@ -13,18 +13,18 @@
    "sens": "SELL",
    "taille": 0.006,
    "entree": 43738.5,
-   "prix_actuel": 44410.0,
-   "prix_lu_a": "2026-12-16T01:48:41.532",
-   "valeur_eur": 243.88,
-   "gain_eur_estime": -3.74,
+   "prix_actuel": 44638.35,
+   "prix_lu_a": "2026-12-16T02:05:06.444",
+   "valeur_eur": 244.05,
+   "gain_eur_estime": -5.02,
    "stop": 51734.68,
    "stop_garanti": true,
-   "resultat_au_stop_eur": -44.59,
-   "distance_stop_pct": 16.49,
+   "resultat_au_stop_eur": -44.62,
+   "distance_stop_pct": 15.9,
    "ouverte_le": "2026-12-15T06:48:18Z"
   }
  ],
  "positions_perimees": false,
- "derniere_lecture_ok": "2026-12-16T01:48:37Z",
+ "derniere_lecture_ok": "2026-12-16T02:05:02Z",
  "fermees": []
 }

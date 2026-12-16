@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-16T07:26:08+01:00",
+  "maj": "2026-12-16T08:43:36+01:00",
   "demo": false,
   "agents": [
     {
@@ -10,8 +10,8 @@
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
       "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-16T06:50",
-      "resultat": "-5,98 €",
+      "quand": "2026-12-16T08:05",
+      "resultat": "-2,29 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
@@ -21,7 +21,7 @@
           "nom": "Scout",
           "role": "Repère les cassures avec volume",
           "statut": "actif",
-          "note": "meilleur score 24 h : Bitcoin 4/4, Ethereum 3/4, Solana 3/4"
+          "note": "meilleur score 24 h : Bitcoin 3/4, Ethereum 3/4, Solana 3/4"
         },
         {
           "nom": "Shield",
@@ -38,8 +38,8 @@
         {
           "nom": "Pilot",
           "role": "Passe les ordres démo",
-          "statut": "actif",
-          "note": "1 ordre(s) sur 24 h"
+          "statut": "pause",
+          "note": "attend un signal"
         },
         {
           "nom": "Journal",
@@ -50,9 +50,9 @@
       ],
       "fil": [
         {
-          "t": "2026-12-16T06:50",
+          "t": "2026-12-16T08:05",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin 2/4, Ethereum 1/4, Solana 1/4."
+          "fait": "Passage de l'agent : Bitcoin 1/4, Ethereum 2/4, Solana 1/4."
         },
         {
           "t": "2026-12-15T10:11",
@@ -122,8 +122,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 07:26 : tout va bien",
-      "quand": "2026-12-16T07:26",
+      "derniere": "Contrôle de 08:43 : tout va bien",
+      "quand": "2026-12-16T08:43",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -134,7 +134,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 07:26"
+          "note": "dernier contrôle à 08:43"
         },
         {
           "nom": "Réparateur",

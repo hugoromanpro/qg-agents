@@ -1,13 +1,48 @@
 {
  "version": 1,
- "maj": "2026-12-17T09:30:10Z",
+ "maj": "2026-12-17T11:48:14Z",
  "lecture_ok": true,
  "erreur": null,
  "source": "Capital.com (compte démo), lecture seule, aucun ordre",
- "fx_eur_usd": 1.07055,
- "positions": [],
+ "fx_eur_usd": 1.07028,
+ "positions": [
+  {
+   "cle": "ETHUSD|2026-12-17T11:48:04.129",
+   "marche": "Ethereum",
+   "epic": "ETHUSD",
+   "sens": "BUY",
+   "taille": 0.188,
+   "entree": 1432.85,
+   "prix_actuel": 1430.87,
+   "prix_lu_a": "2026-12-17T11:48:16.361",
+   "valeur_eur": 251.69,
+   "gain_eur_estime": -0.35,
+   "stop": 1187.22,
+   "stop_garanti": true,
+   "resultat_au_stop_eur": -43.15,
+   "distance_stop_pct": 17.03,
+   "ouverte_le": "2026-12-17T11:48:04Z"
+  },
+  {
+   "cle": "SOLUSD|2026-12-17T11:48:08.615",
+   "marche": "Solana",
+   "epic": "SOLUSD",
+   "sens": "BUY",
+   "taille": 4.7,
+   "entree": 57.0924,
+   "prix_actuel": 56.8101,
+   "prix_lu_a": "2026-12-17T11:48:16.427",
+   "valeur_eur": 250.72,
+   "gain_eur_estime": -1.24,
+   "stop": 47.38,
+   "stop_garanti": true,
+   "resultat_au_stop_eur": -42.65,
+   "distance_stop_pct": 16.6,
+   "ouverte_le": "2026-12-17T11:48:08Z"
+  }
+ ],
  "positions_perimees": false,
- "derniere_lecture_ok": "2026-12-17T09:30:10Z",
+ "derniere_lecture_ok": "2026-12-17T11:48:14Z",
  "fermees": [
   {
    "marche": "Solana",

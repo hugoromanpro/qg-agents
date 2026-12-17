@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-17T11:26:34+01:00",
+  "maj": "2026-12-17T12:20:40+01:00",
   "demo": false,
   "agents": [
     {
@@ -10,7 +10,7 @@
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
       "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-17T10:55",
+      "quand": "2026-12-17T11:51",
       "resultat": "-10,62 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
@@ -27,7 +27,7 @@
           "nom": "Shield",
           "role": "Contrôle le risque avant chaque ordre",
           "statut": "actif",
-          "note": "6 refus sur 24 h"
+          "note": "5 refus sur 24 h"
         },
         {
           "nom": "Taille",
@@ -39,18 +39,18 @@
           "nom": "Pilot",
           "role": "Passe les ordres démo",
           "statut": "actif",
-          "note": "2 ordre(s) sur 24 h"
+          "note": "1 ordre(s) sur 24 h"
         },
         {
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "142 lignes sur 24 h"
+          "note": "139 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-17T10:55",
+          "t": "2026-12-17T11:51",
           "type": "Observation",
           "fait": "Passage de l'agent : Bitcoin 1/4, Ethereum 1/4, Solana 1/4."
         },
@@ -136,8 +136,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 11:26 : tout va bien",
-      "quand": "2026-12-17T11:26",
+      "derniere": "Contrôle de 12:20 : tout va bien",
+      "quand": "2026-12-17T12:20",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -148,7 +148,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 11:26"
+          "note": "dernier contrôle à 12:20"
         },
         {
           "nom": "Réparateur",

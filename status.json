@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-17T16:26:14+01:00",
+  "maj": "2026-12-17T17:23:44+01:00",
   "demo": false,
   "agents": [
     {
@@ -10,8 +10,8 @@
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
       "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-17T15:55",
-      "resultat": "+0,14 €",
+      "quand": "2026-12-17T16:48",
+      "resultat": "-4,80 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
@@ -27,7 +27,7 @@
           "nom": "Shield",
           "role": "Contrôle le risque avant chaque ordre",
           "statut": "actif",
-          "note": "6 refus sur 24 h"
+          "note": "7 refus sur 24 h"
         },
         {
           "nom": "Taille",
@@ -45,14 +45,37 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "141 lignes sur 24 h"
+          "note": "143 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-17T15:55",
+          "t": "2026-12-17T16:48",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin deja traite, Ethereum deja traite, Solana deja traite."
+          "fait": "Passage de l'agent : Bitcoin 4/4, Ethereum 4/4, Solana 4/4."
+        },
+        {
+          "t": "2026-12-17T16:48",
+          "type": "Contrôle de risque",
+          "fait": "REFUSE_PAR_SHIELD Solana : BUY Solana prix 57.73 stop 48.20 sortie stop-suiveur (4 conditions reunies) -> position deja ouverte sur ce marche",
+          "res": "refusé"
+        },
+        {
+          "t": "2026-12-17T16:48",
+          "type": "Contrôle de risque",
+          "fait": "REFUSE_PAR_SHIELD Ethereum : BUY Ethereum prix 1478.09 stop 1234.20 sortie stop-suiveur (4 conditions reunies) -> position deja ouverte sur ce marche",
+          "res": "refusé"
+        },
+        {
+          "t": "2026-12-17T16:48",
+          "type": "Ordre simulé",
+          "fait": "STOP_REMONTE Ethereum : stop 1187.22 -> 1448.96 (plus haut 1491.03 - 42.06) | dealId 00000000-7b8b-fa88-04a4-93bb0015549e"
+        },
+        {
+          "t": "2026-12-17T16:48",
+          "type": "Contrôle de risque",
+          "fait": "REFUSE_PAR_SHIELD Bitcoin : BUY Bitcoin prix 45950.20 stop 38368.42 sortie stop-suiveur (4 conditions reunies) -> risque crypto cumule trop haut (127.1 EUR)",
+          "res": "refusé"
         },
         {
           "t": "2026-12-17T13:59",
@@ -101,29 +124,6 @@
           "type": "Contrôle de risque",
           "fait": "REFUSE_PAR_SHIELD Ethereum : SELL Ethereum prix 1313.52 stop 1530.24 sortie stop-suiveur (4 conditions reunies) -> position deja ouverte sur ce marche",
           "res": "refusé"
-        },
-        {
-          "t": "2026-12-16T17:50",
-          "type": "Ordre simulé",
-          "fait": "STOP_REMONTE Ethereum : stop 1593.07 -> 1355.59 (plus bas 1308.14 + 47.45) | dealId 00000000-7b80-83aa-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-16T17:50",
-          "type": "Contrôle de risque",
-          "fait": "REFUSE_PAR_SHIELD Bitcoin : SELL Bitcoin prix 42794.45 stop 49855.53 sortie stop-suiveur (4 conditions reunies) -> position deja ouverte sur ce marche",
-          "res": "refusé"
-        },
-        {
-          "t": "2026-12-16T16:49",
-          "type": "Contrôle de risque",
-          "fait": "REFUSE_PAR_SHIELD Solana : SELL Solana prix 54.40 stop 63.37 sortie stop-suiveur (4 conditions reunies) -> risque crypto cumule trop haut (127.6 EUR)",
-          "res": "refusé"
-        },
-        {
-          "t": "2026-12-16T16:49",
-          "type": "Contrôle de risque",
-          "fait": "REFUSE_PAR_SHIELD Ethereum : SELL Ethereum prix 1336.82 stop 1557.39 sortie stop-suiveur (4 conditions reunies) -> position deja ouverte sur ce marche",
-          "res": "refusé"
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
@@ -136,8 +136,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 16:26 : tout va bien",
-      "quand": "2026-12-17T16:26",
+      "derniere": "Contrôle de 17:23 : tout va bien",
+      "quand": "2026-12-17T17:23",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -148,7 +148,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 16:26"
+          "note": "dernier contrôle à 17:23"
         },
         {
           "nom": "Réparateur",

@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-17T03:27:50+01:00",
+  "maj": "2026-12-17T04:24:07+01:00",
   "demo": false,
   "agents": [
     {
@@ -10,8 +10,8 @@
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
       "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-17T02:58",
-      "resultat": "-11,77 €",
+      "quand": "2026-12-17T03:54",
+      "resultat": "-10,59 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
@@ -45,14 +45,24 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "143 lignes sur 24 h"
+          "note": "148 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-17T02:58",
+          "t": "2026-12-17T03:54",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin deja traite, Ethereum deja traite, Solana deja traite."
+          "fait": "Passage de l'agent : Bitcoin 2/4, Ethereum 2/4, Solana 2/4."
+        },
+        {
+          "t": "2026-12-17T03:54",
+          "type": "Ordre simulé",
+          "fait": "SORTIE_TENDANCE Solana : SELL 5.0 fermee : tendance cassee : cloture 55.14 au-dessus de la moyenne 55.12 | dealId 00000000-7b85-52fc-04a4-93bb0015549e"
+        },
+        {
+          "t": "2026-12-17T03:53",
+          "type": "Ordre simulé",
+          "fait": "SORTIE_TENDANCE Bitcoin : SELL 0.006 fermee : tendance cassee : cloture 44983.65 au-dessus de la moyenne 44488.56 | dealId 00000000-7ae1-b1a8-04a4-93bb0015549e"
         },
         {
           "t": "2026-12-16T19:53",
@@ -114,16 +124,6 @@
           "t": "2026-12-15T10:11",
           "type": "Observation",
           "fait": "SIGNAL_MANQUE Ethereum : signal SELL de la bougie 15/12 06h UTC non vu au passage precedent : trop ancien (2 h) ou prix trop eloigne (signal 1355.60, actuel 1367.44, ecart 0.87 %) -> aucun ordre"
-        },
-        {
-          "t": "2026-12-15T10:11",
-          "type": "Observation",
-          "fait": "SIGNAL_MANQUE Bitcoin : signal SELL de la bougie 15/12 06h UTC non vu au passage precedent : trop ancien (2 h) ou prix trop eloigne (signal 43656.30, actuel 44540.10, ecart 2.02 %) -> aucun ordre"
-        },
-        {
-          "t": "2026-12-15T07:48",
-          "type": "Ordre simulé",
-          "fait": "ORDRE_DEMO Bitcoin : SELL Bitcoin prix 44407.45 stop 51734.68 sortie stop-suiveur (4 conditions reunies) taille 0.006 risque 40.97 EUR dealId 00000000-7ae1-b1a8-04a4-93bb0015549e"
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
@@ -136,8 +136,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 03:27 : tout va bien",
-      "quand": "2026-12-17T03:27",
+      "derniere": "Contrôle de 04:24 : tout va bien",
+      "quand": "2026-12-17T04:24",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -148,7 +148,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 03:27"
+          "note": "dernier contrôle à 04:24"
         },
         {
           "nom": "Réparateur",

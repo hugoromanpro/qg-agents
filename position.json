@@ -1,10 +1,10 @@
 {
  "version": 1,
- "maj": "2026-12-17T16:52:21Z",
+ "maj": "2026-12-17T17:20:05Z",
  "lecture_ok": true,
  "erreur": null,
  "source": "Capital.com (compte démo), lecture seule, aucun ordre",
- "fx_eur_usd": 1.0713,
+ "fx_eur_usd": 1.07127,
  "positions": [
   {
    "cle": "ETHUSD|2026-12-17T11:48:04.129",
@@ -13,14 +13,14 @@
    "sens": "BUY",
    "taille": 0.188,
    "entree": 1432.85,
-   "prix_actuel": 1473.71,
-   "prix_lu_a": "2026-12-17T16:52:25.113",
+   "prix_actuel": 1492.96,
+   "prix_lu_a": "2026-12-17T17:20:08.186",
    "valeur_eur": 251.45,
-   "gain_eur_estime": 7.17,
+   "gain_eur_estime": 10.55,
    "stop": 1448.96,
    "stop_garanti": true,
    "resultat_au_stop_eur": 2.83,
-   "distance_stop_pct": 1.68,
+   "distance_stop_pct": 2.95,
    "ouverte_le": "2026-12-17T11:48:04Z"
   },
   {
@@ -30,19 +30,19 @@
    "sens": "BUY",
    "taille": 4.7,
    "entree": 57.0924,
-   "prix_actuel": 57.4211,
-   "prix_lu_a": "2026-12-17T16:52:24.850",
+   "prix_actuel": 57.9298,
+   "prix_lu_a": "2026-12-17T17:20:09.140",
    "valeur_eur": 250.48,
-   "gain_eur_estime": 1.44,
+   "gain_eur_estime": 3.67,
    "stop": 47.38,
    "stop_garanti": true,
    "resultat_au_stop_eur": -42.61,
-   "distance_stop_pct": 17.49,
+   "distance_stop_pct": 18.21,
    "ouverte_le": "2026-12-17T11:48:08Z"
   }
  ],
  "positions_perimees": false,
- "derniere_lecture_ok": "2026-12-17T16:52:21Z",
+ "derniere_lecture_ok": "2026-12-17T17:20:05Z",
  "fermees": [
   {
    "marche": "Solana",

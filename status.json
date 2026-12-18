@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-18T04:27:04+01:00",
+  "maj": "2026-12-18T05:29:16+01:00",
   "demo": false,
   "agents": [
     {
@@ -10,8 +10,8 @@
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
       "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-18T03:54",
-      "resultat": "-16,15 €",
+      "quand": "2026-12-18T04:54",
+      "resultat": "-15,11 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
@@ -45,14 +45,19 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "137 lignes sur 24 h"
+          "note": "138 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-18T03:54",
+          "t": "2026-12-18T04:54",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin 2/4, Ethereum 1/4, Solana 1/4."
+          "fait": "Passage de l'agent : Bitcoin 2/4, Ethereum 3/4, Solana 2/4."
+        },
+        {
+          "t": "2026-12-18T04:54",
+          "type": "Ordre simulé",
+          "fait": "SORTIE_TENDANCE Solana : BUY 4.7 fermee : tendance cassee : cloture 55.30 sous la moyenne 55.71 | dealId 00000000-7b8b-faab-04a4-93bb0015549e"
         },
         {
           "t": "2026-12-17T19:53",
@@ -118,11 +123,6 @@
           "t": "2026-12-16T19:53",
           "type": "Ordre simulé",
           "fait": "ORDRE_DEMO Solana : SELL Solana prix 53.03 stop 61.78 sortie stop-suiveur (4 conditions reunies) taille 5.0 risque 41.01 EUR dealId 00000000-7b85-52fc-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-16T18:43",
-          "type": "Ordre simulé",
-          "fait": "STOP_REMONTE Ethereum : stop 1355.59 -> 1352.43 (plus bas 1302.87 + 49.56) | dealId 00000000-7b80-83aa-04a4-93bb0015549e"
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
@@ -135,8 +135,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 04:27 : tout va bien",
-      "quand": "2026-12-18T04:27",
+      "derniere": "Contrôle de 05:29 : tout va bien",
+      "quand": "2026-12-18T05:29",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -147,7 +147,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 04:27"
+          "note": "dernier contrôle à 05:29"
         },
         {
           "nom": "Réparateur",

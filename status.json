@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-18T17:21:45+01:00",
+  "maj": "2026-12-18T18:19:14+01:00",
   "demo": false,
   "agents": [
     {
@@ -9,9 +9,9 @@
       "couleur": "#ff6f59",
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
-      "derniere": "Passage terminé — 1 ordre démo",
-      "quand": "2026-12-18T16:45",
-      "resultat": "-15,06 €",
+      "derniere": "Passage terminé — aucun ordre",
+      "quand": "2026-12-18T17:45",
+      "resultat": "-10,43 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
@@ -27,7 +27,7 @@
           "nom": "Shield",
           "role": "Contrôle le risque avant chaque ordre",
           "statut": "actif",
-          "note": "1 refus sur 24 h"
+          "note": "2 refus sur 24 h"
         },
         {
           "nom": "Taille",
@@ -45,14 +45,20 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "129 lignes sur 24 h"
+          "note": "130 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-18T16:45",
+          "t": "2026-12-18T17:45",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin 2/4, Ethereum 4/4, Solana 3/4."
+          "fait": "Passage de l'agent : Bitcoin 3/4, Ethereum 4/4, Solana 3/4."
+        },
+        {
+          "t": "2026-12-18T17:45",
+          "type": "Contrôle de risque",
+          "fait": "REFUSE_PAR_SHIELD Ethereum : BUY Ethereum prix 1495.78 stop 1248.97 sortie stop-suiveur (4 conditions reunies) -> position deja ouverte sur ce marche",
+          "res": "refusé"
         },
         {
           "t": "2026-12-18T16:45",
@@ -118,11 +124,6 @@
           "t": "2026-12-17T03:54",
           "type": "Ordre simulé",
           "fait": "SORTIE_TENDANCE Solana : SELL 5.0 fermee : tendance cassee : cloture 55.14 au-dessus de la moyenne 55.12 | dealId 00000000-7b85-52fc-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-17T03:53",
-          "type": "Ordre simulé",
-          "fait": "SORTIE_TENDANCE Bitcoin : SELL 0.006 fermee : tendance cassee : cloture 44983.65 au-dessus de la moyenne 44488.56 | dealId 00000000-7ae1-b1a8-04a4-93bb0015549e"
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
@@ -135,8 +136,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 17:21 : tout va bien",
-      "quand": "2026-12-18T17:21",
+      "derniere": "Contrôle de 18:19 : tout va bien",
+      "quand": "2026-12-18T18:19",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -147,7 +148,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 17:21"
+          "note": "dernier contrôle à 18:19"
         },
         {
           "nom": "Réparateur",

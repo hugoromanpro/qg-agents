@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-18T13:21:19+01:00",
+  "maj": "2026-12-18T14:38:03+01:00",
   "demo": false,
   "agents": [
     {
@@ -10,7 +10,7 @@
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
       "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-18T12:48",
+      "quand": "2026-12-18T14:00",
       "resultat": "-15,06 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
@@ -27,7 +27,7 @@
           "nom": "Shield",
           "role": "Contrôle le risque avant chaque ordre",
           "statut": "actif",
-          "note": "5 refus sur 24 h"
+          "note": "4 refus sur 24 h"
         },
         {
           "nom": "Taille",
@@ -45,14 +45,14 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "137 lignes sur 24 h"
+          "note": "135 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-18T12:48",
+          "t": "2026-12-18T14:00",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin 0/4, Ethereum 2/4, Solana 1/4."
+          "fait": "Passage de l'agent : Bitcoin 0/4, Ethereum 1/4, Solana 1/4."
         },
         {
           "t": "2026-12-18T04:54",
@@ -135,8 +135,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 13:21 : tout va bien",
-      "quand": "2026-12-18T13:21",
+      "derniere": "Contrôle de 14:38 : tout va bien",
+      "quand": "2026-12-18T14:38",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -147,7 +147,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 13:21"
+          "note": "dernier contrôle à 14:38"
         },
         {
           "nom": "Réparateur",

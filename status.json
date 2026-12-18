@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-18T18:19:14+01:00",
+  "maj": "2026-12-18T19:16:48+01:00",
   "demo": false,
   "agents": [
     {
@@ -9,9 +9,9 @@
       "couleur": "#ff6f59",
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
-      "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-18T17:45",
-      "resultat": "-10,43 €",
+      "derniere": "Passage terminé — 1 ordre démo",
+      "quand": "2026-12-18T18:43",
+      "resultat": "-11,85 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
@@ -27,7 +27,7 @@
           "nom": "Shield",
           "role": "Contrôle le risque avant chaque ordre",
           "statut": "actif",
-          "note": "2 refus sur 24 h"
+          "note": "3 refus sur 24 h"
         },
         {
           "nom": "Taille",
@@ -39,20 +39,31 @@
           "nom": "Pilot",
           "role": "Passe les ordres démo",
           "statut": "actif",
-          "note": "1 ordre(s) sur 24 h"
+          "note": "2 ordre(s) sur 24 h"
         },
         {
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "130 lignes sur 24 h"
+          "note": "132 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-18T17:45",
+          "t": "2026-12-18T18:43",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin 3/4, Ethereum 4/4, Solana 3/4."
+          "fait": "Passage de l'agent : Bitcoin 3/4, Ethereum 4/4, Solana 4/4."
+        },
+        {
+          "t": "2026-12-18T18:43",
+          "type": "Ordre simulé",
+          "fait": "ORDRE_DEMO Solana : BUY Solana prix 56.81 stop 47.44 sortie stop-suiveur (4 conditions reunies) taille 4.7 risque 41.23 EUR dealId 00000000-7c1f-30ef-04a4-93bb0015549e"
+        },
+        {
+          "t": "2026-12-18T18:43",
+          "type": "Contrôle de risque",
+          "fait": "REFUSE_PAR_SHIELD Ethereum : BUY Ethereum prix 1498.37 stop 1251.13 sortie stop-suiveur (4 conditions reunies) -> position deja ouverte sur ce marche",
+          "res": "refusé"
         },
         {
           "t": "2026-12-18T17:45",
@@ -114,16 +125,6 @@
           "t": "2026-12-17T12:48",
           "type": "Ordre simulé",
           "fait": "ORDRE_DEMO Solana : BUY Solana prix 56.75 stop 47.38 sortie stop-suiveur (4 conditions reunies) taille 4.7 risque 41.12 EUR dealId 00000000-7b8b-faab-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-17T12:48",
-          "type": "Ordre simulé",
-          "fait": "ORDRE_DEMO Ethereum : BUY Ethereum prix 1421.83 stop 1187.22 sortie stop-suiveur (4 conditions reunies) taille 0.188 risque 41.21 EUR dealId 00000000-7b8b-fa88-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-17T03:54",
-          "type": "Ordre simulé",
-          "fait": "SORTIE_TENDANCE Solana : SELL 5.0 fermee : tendance cassee : cloture 55.14 au-dessus de la moyenne 55.12 | dealId 00000000-7b85-52fc-04a4-93bb0015549e"
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
@@ -136,8 +137,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 18:19 : tout va bien",
-      "quand": "2026-12-18T18:19",
+      "derniere": "Contrôle de 19:16 : tout va bien",
+      "quand": "2026-12-18T19:16",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -148,7 +149,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 18:19"
+          "note": "dernier contrôle à 19:16"
         },
         {
           "nom": "Réparateur",

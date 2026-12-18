@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-18T19:16:48+01:00",
+  "maj": "2026-12-18T20:28:45+01:00",
   "demo": false,
   "agents": [
     {
@@ -9,9 +9,9 @@
       "couleur": "#ff6f59",
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
-      "derniere": "Passage terminé — 1 ordre démo",
-      "quand": "2026-12-18T18:43",
-      "resultat": "-11,85 €",
+      "derniere": "Passage terminé — aucun ordre",
+      "quand": "2026-12-18T19:55",
+      "resultat": "-10,87 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
@@ -45,14 +45,20 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "132 lignes sur 24 h"
+          "note": "131 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-18T18:43",
+          "t": "2026-12-18T19:55",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin 3/4, Ethereum 4/4, Solana 4/4."
+          "fait": "Passage de l'agent : Bitcoin 3/4, Ethereum 2/4, Solana 4/4."
+        },
+        {
+          "t": "2026-12-18T19:55",
+          "type": "Contrôle de risque",
+          "fait": "REFUSE_PAR_SHIELD Solana : BUY Solana prix 57.31 stop 47.85 sortie stop-suiveur (4 conditions reunies) -> position deja ouverte sur ce marche",
+          "res": "refusé"
         },
         {
           "t": "2026-12-18T18:43",
@@ -120,11 +126,6 @@
           "type": "Contrôle de risque",
           "fait": "REFUSE_PAR_SHIELD Ethereum : BUY Ethereum prix 1432.89 stop 1196.47 sortie stop-suiveur (4 conditions reunies) -> position deja ouverte sur ce marche",
           "res": "refusé"
-        },
-        {
-          "t": "2026-12-17T12:48",
-          "type": "Ordre simulé",
-          "fait": "ORDRE_DEMO Solana : BUY Solana prix 56.75 stop 47.38 sortie stop-suiveur (4 conditions reunies) taille 4.7 risque 41.12 EUR dealId 00000000-7b8b-faab-04a4-93bb0015549e"
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
@@ -137,8 +138,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 19:16 : tout va bien",
-      "quand": "2026-12-18T19:16",
+      "derniere": "Contrôle de 20:28 : tout va bien",
+      "quand": "2026-12-18T20:28",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -149,7 +150,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 19:16"
+          "note": "dernier contrôle à 20:28"
         },
         {
           "nom": "Réparateur",

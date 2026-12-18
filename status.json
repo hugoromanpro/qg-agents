@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-18T16:24:24+01:00",
+  "maj": "2026-12-18T17:21:45+01:00",
   "demo": false,
   "agents": [
     {
@@ -9,8 +9,8 @@
       "couleur": "#ff6f59",
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
-      "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-18T15:54",
+      "derniere": "Passage terminé — 1 ordre démo",
+      "quand": "2026-12-18T16:45",
       "resultat": "-15,06 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
@@ -21,13 +21,13 @@
           "nom": "Scout",
           "role": "Repère les cassures avec volume",
           "statut": "actif",
-          "note": "meilleur score 24 h : Bitcoin 4/4, Ethereum 4/4, Solana 4/4"
+          "note": "meilleur score 24 h : Ethereum 4/4, Solana 4/4, Bitcoin 3/4"
         },
         {
           "nom": "Shield",
           "role": "Contrôle le risque avant chaque ordre",
           "statut": "actif",
-          "note": "4 refus sur 24 h"
+          "note": "1 refus sur 24 h"
         },
         {
           "nom": "Taille",
@@ -38,21 +38,26 @@
         {
           "nom": "Pilot",
           "role": "Passe les ordres démo",
-          "statut": "pause",
-          "note": "attend un signal"
+          "statut": "actif",
+          "note": "1 ordre(s) sur 24 h"
         },
         {
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "133 lignes sur 24 h"
+          "note": "129 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-18T15:54",
+          "t": "2026-12-18T16:45",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin 2/4, Ethereum 2/4, Solana 3/4."
+          "fait": "Passage de l'agent : Bitcoin 2/4, Ethereum 4/4, Solana 3/4."
+        },
+        {
+          "t": "2026-12-18T16:45",
+          "type": "Ordre simulé",
+          "fait": "ORDRE_DEMO Ethereum : BUY Ethereum prix 1460.88 stop 1219.84 sortie stop-suiveur (4 conditions reunies) taille 0.182 risque 41.11 EUR dealId 00000000-7c1e-1156-04a4-93bb0015549e"
         },
         {
           "t": "2026-12-18T04:54",
@@ -118,11 +123,6 @@
           "t": "2026-12-17T03:53",
           "type": "Ordre simulé",
           "fait": "SORTIE_TENDANCE Bitcoin : SELL 0.006 fermee : tendance cassee : cloture 44983.65 au-dessus de la moyenne 44488.56 | dealId 00000000-7ae1-b1a8-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-16T19:53",
-          "type": "Ordre simulé",
-          "fait": "ORDRE_DEMO Solana : SELL Solana prix 53.03 stop 61.78 sortie stop-suiveur (4 conditions reunies) taille 5.0 risque 41.01 EUR dealId 00000000-7b85-52fc-04a4-93bb0015549e"
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
@@ -135,8 +135,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 16:24 : tout va bien",
-      "quand": "2026-12-18T16:24",
+      "derniere": "Contrôle de 17:21 : tout va bien",
+      "quand": "2026-12-18T17:21",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -147,7 +147,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 16:24"
+          "note": "dernier contrôle à 17:21"
         },
         {
           "nom": "Réparateur",

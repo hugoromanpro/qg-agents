@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-19T09:23:23+01:00",
+  "maj": "2026-12-19T10:18:35+01:00",
   "demo": false,
   "agents": [
     {
@@ -10,12 +10,14 @@
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
       "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-19T08:52",
-      "resultat": "+14,82 €",
+      "quand": "2026-12-19T09:47",
+      "resultat": "+18,06 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
-      "alertes": [],
+      "alertes": [
+        "Les cours reçus sont trop vieux : derniere bougie close il y a 168 min : pas d'entree"
+      ],
       "equipe": [
         {
           "nom": "Scout",
@@ -45,14 +47,29 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "136 lignes sur 24 h"
+          "note": "140 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-19T08:52",
+          "t": "2026-12-19T09:47",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin ferme (CLOSED), Ethereum ferme (CLOSED), Solana ferme (CLOSED)."
+          "fait": "Passage de l'agent : Bitcoin donnees perimees, Ethereum donnees perimees, Solana donnees perimees."
+        },
+        {
+          "t": "2026-12-19T09:47",
+          "type": "Erreur",
+          "fait": "DONNEES_PERIMEES Solana : derniere bougie close il y a 168 min : pas d'entree"
+        },
+        {
+          "t": "2026-12-19T09:47",
+          "type": "Erreur",
+          "fait": "DONNEES_PERIMEES Ethereum : derniere bougie close il y a 168 min : pas d'entree"
+        },
+        {
+          "t": "2026-12-19T09:47",
+          "type": "Erreur",
+          "fait": "DONNEES_PERIMEES Bitcoin : derniere bougie close il y a 168 min : pas d'entree"
         },
         {
           "t": "2026-12-19T03:51",
@@ -107,23 +124,6 @@
           "t": "2026-12-18T23:42",
           "type": "Ordre simulé",
           "fait": "STOP_REMONTE Ethereum : stop 1219.84 -> 1482.42 (plus haut 1537.43 - 55.01) | dealId 00000000-7c1e-1156-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-18T19:55",
-          "type": "Contrôle de risque",
-          "fait": "REFUSE_PAR_SHIELD Solana : BUY Solana prix 57.31 stop 47.85 sortie stop-suiveur (4 conditions reunies) -> position deja ouverte sur ce marche",
-          "res": "refusé"
-        },
-        {
-          "t": "2026-12-18T18:43",
-          "type": "Ordre simulé",
-          "fait": "ORDRE_DEMO Solana : BUY Solana prix 56.81 stop 47.44 sortie stop-suiveur (4 conditions reunies) taille 4.7 risque 41.23 EUR dealId 00000000-7c1f-30ef-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-18T18:43",
-          "type": "Contrôle de risque",
-          "fait": "REFUSE_PAR_SHIELD Ethereum : BUY Ethereum prix 1498.37 stop 1251.13 sortie stop-suiveur (4 conditions reunies) -> position deja ouverte sur ce marche",
-          "res": "refusé"
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
@@ -136,8 +136,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 09:23 : tout va bien",
-      "quand": "2026-12-19T09:23",
+      "derniere": "Contrôle de 10:18 : 1 point(s) à regarder",
+      "quand": "2026-12-19T10:18",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -148,7 +148,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 09:23"
+          "note": "dernier contrôle à 10:18"
         },
         {
           "nom": "Réparateur",
@@ -164,6 +164,11 @@
         }
       ],
       "fil": [
+        {
+          "t": "2026-12-19T10:18",
+          "type": "Observation",
+          "fait": "À regarder : Les cours reçus sont trop vieux : derniere bougie close il y a 168 min : pas d'entree"
+        },
         {
           "t": "2026-12-19T03:26",
           "type": "Contrôle",
@@ -260,7 +265,9 @@
       },
       "etat_controle": {
         "pannes": [],
-        "attentions": []
+        "attentions": [
+          "Les cours reçus sont trop vieux : derniere bougie close il y a 168 min : pas d'entree"
+        ]
       }
     },
     {

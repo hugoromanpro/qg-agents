@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-19T14:25:55+01:00",
+  "maj": "2026-12-19T15:13:34+01:00",
   "demo": false,
   "agents": [
     {
@@ -10,8 +10,8 @@
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
       "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-19T13:53",
-      "resultat": "+15,44 €",
+      "quand": "2026-12-19T14:46",
+      "resultat": "+14,82 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
@@ -45,14 +45,19 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "146 lignes sur 24 h"
+          "note": "151 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-19T13:53",
+          "t": "2026-12-19T14:46",
           "type": "Observation",
           "fait": "Passage de l'agent : Bitcoin 1/4, Ethereum 1/4, Solana 1/4."
+        },
+        {
+          "t": "2026-12-19T14:46",
+          "type": "Ordre simulé",
+          "fait": "STOP_REMONTE Ethereum : stop 1517.64 -> 1517.71 (plus haut 1588.37 - 70.65) | dealId 00000000-7c1e-1156-04a4-93bb0015549e"
         },
         {
           "t": "2026-12-19T10:44",
@@ -116,11 +121,6 @@
           "t": "2026-12-19T02:04",
           "type": "Ordre simulé",
           "fait": "STOP_REMONTE Ethereum : stop 1482.42 -> 1506.22 (plus haut 1563.42 - 57.20) | dealId 00000000-7c1e-1156-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-19T02:04",
-          "type": "Ordre simulé",
-          "fait": "ORDRE_DEMO Bitcoin : BUY Bitcoin prix 46214.30 stop 38588.94 sortie stop-suiveur (4 conditions reunies) taille 0.0057 risque 40.75 EUR dealId 00000000-7c21-20d3-04a4-93bb0015549e"
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
@@ -133,8 +133,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 14:25 : tout va bien",
-      "quand": "2026-12-19T14:25",
+      "derniere": "Contrôle de 15:13 : tout va bien",
+      "quand": "2026-12-19T15:13",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -145,7 +145,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 14:25"
+          "note": "dernier contrôle à 15:13"
         },
         {
           "nom": "Réparateur",

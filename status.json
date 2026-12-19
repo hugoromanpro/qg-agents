@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-19T22:13:20+01:00",
+  "maj": "2026-12-19T22:25:57+01:00",
   "demo": false,
   "agents": [
     {
@@ -146,8 +146,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 22:13 : 4 panne(s) détectée(s) sur le bot de trading",
-      "quand": "2026-12-19T22:13",
+      "derniere": "Contrôle de 22:25 : 4 panne(s) détectée(s) sur le bot de trading",
+      "quand": "2026-12-19T22:25",
       "resultat": "4 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -158,7 +158,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 22:13"
+          "note": "dernier contrôle à 22:25"
         },
         {
           "nom": "Réparateur",
@@ -170,10 +170,15 @@
           "nom": "Rapporteur",
           "role": "Écrit le rapport de 22 h",
           "statut": "actif",
-          "note": "dernier rapport : 18/12/2026"
+          "note": "dernier rapport : 19/12/2026"
         }
       ],
       "fil": [
+        {
+          "t": "2026-12-19T22:25",
+          "type": "Rapport",
+          "fait": "Rapport du soir écrit : Panne à régler."
+        },
         {
           "t": "2026-12-19T19:10",
           "type": "Erreur",
@@ -237,10 +242,10 @@
         }
       ],
       "rapport": {
-        "date": "18/12/2026",
-        "genere": "2026-12-18T22:29",
-        "verdict": "ok",
-        "titre": "Tout va bien",
+        "date": "19/12/2026",
+        "genere": "2026-12-19T22:25",
+        "verdict": "panne",
+        "titre": "Panne à régler",
         "lignes": [
           {
             "k": "Passages de l'agent (24 h)",
@@ -252,15 +257,15 @@
           },
           {
             "k": "Ordres démo ouverts",
-            "v": "2"
+            "v": "1"
           },
           {
             "k": "Sorties / stops remontés",
-            "v": "1 / 0"
+            "v": "0 / 14"
           },
           {
             "k": "Refus du Shield",
-            "v": "3"
+            "v": "4"
           },
           {
             "k": "Signaux manqués / rattrapés",
@@ -268,14 +273,23 @@
           },
           {
             "k": "Erreurs",
-            "v": "0"
+            "v": "8"
           },
           {
             "k": "Solde démo",
-            "v": "985,96 € (-15,50 € sur 24 h)"
+            "v": "1 007,27 € (+19,15 € sur 24 h)"
           }
         ],
-        "notes": [],
+        "notes": [
+          "STOP_ECHEC sur Solana : stop vise 58.59 (plus haut 60.64 - 2.06) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.52'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e",
+          "STOP_ECHEC sur Solana : stop vise 58.64 (plus haut 60.64 - 2.00) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.52'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e",
+          "STOP_ECHEC sur Solana : stop vise 58.57 (plus haut 60.64 - 2.08) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.5461'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e",
+          "STOP_ECHEC sur Solana : stop vise 58.59 (plus haut 60.64 - 2.06) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.5461'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e",
+          "Réglé : 09:47 : les cours reçus sont trop vieux (derniere bougie close il y a 168 min : pas d'entree), réglé depuis.",
+          "Réglé : 09:47 : les cours reçus sont trop vieux (derniere bougie close il y a 168 min : pas d'entree), réglé depuis.",
+          "Réglé : 09:47 : les cours reçus sont trop vieux (derniere bougie close il y a 168 min : pas d'entree), réglé depuis.",
+          "Réglé : 02:04 : STOP_ECHEC sur Solana, réussi ensuite."
+        ],
         "sujet": "Bot de trading"
       },
       "etat_controle": {

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "maj": "2026-12-19T17:14:34Z",
+ "maj": "2026-12-19T17:38:16Z",
  "lecture_ok": true,
  "erreur": null,
  "source": "Capital.com (compte démo), lecture seule, aucun ordre",
@@ -13,14 +13,14 @@
    "sens": "BUY",
    "taille": 0.0057,
    "entree": 46273.0,
-   "prix_actuel": 46954.45,
-   "prix_lu_a": "2026-12-19T17:14:38.079",
+   "prix_actuel": 46637.6,
+   "prix_lu_a": "2026-12-19T17:38:19.192",
    "valeur_eur": 247.28,
-   "gain_eur_estime": 3.64,
+   "gain_eur_estime": 1.95,
    "stop": 38588.94,
    "stop_garanti": true,
    "resultat_au_stop_eur": -41.06,
-   "distance_stop_pct": 17.82,
+   "distance_stop_pct": 17.26,
    "ouverte_le": "2026-12-19T01:04:13Z"
   },
   {
@@ -30,37 +30,31 @@
    "sens": "BUY",
    "taille": 4.7,
    "entree": 57.4683,
-   "prix_actuel": 59.855,
-   "prix_lu_a": "2026-12-19T17:14:37.845",
+   "prix_actuel": 59.1468,
+   "prix_lu_a": "2026-12-19T17:38:17.919",
    "valeur_eur": 253.22,
-   "gain_eur_estime": 10.52,
+   "gain_eur_estime": 7.4,
    "stop": 58.52,
    "stop_garanti": true,
    "resultat_au_stop_eur": 4.63,
-   "distance_stop_pct": 2.23,
+   "distance_stop_pct": 1.06,
    "ouverte_le": "2026-12-18T17:43:08Z"
-  },
-  {
-   "cle": "ETHUSD|2026-12-18T15:45:24.411",
-   "marche": "Ethereum",
-   "epic": "ETHUSD",
-   "sens": "BUY",
-   "taille": 0.182,
-   "entree": 1476.26,
-   "prix_actuel": 1557.12,
-   "prix_lu_a": "2026-12-19T17:14:36.185",
-   "valeur_eur": 251.89,
-   "gain_eur_estime": 13.8,
-   "stop": 1532.93,
-   "stop_garanti": true,
-   "resultat_au_stop_eur": 9.67,
-   "distance_stop_pct": 1.55,
-   "ouverte_le": "2026-12-18T15:45:24Z"
   }
  ],
  "positions_perimees": false,
- "derniere_lecture_ok": "2026-12-19T17:14:34Z",
+ "derniere_lecture_ok": "2026-12-19T17:38:16Z",
  "fermees": [
+  {
+   "marche": "Ethereum",
+   "sens": "BUY",
+   "entree": 1476.26,
+   "taille": 0.182,
+   "dernier_prix_lu": 1557.12,
+   "dernier_gain_eur_estime": 13.8,
+   "ouverte_le": "2026-12-18T15:45:24Z",
+   "vue_fermee_le": "2026-12-19T17:38:16Z",
+   "note": "fermée entre deux lectures : le résultat exact est dans le journal"
+  },
   {
    "marche": "Solana",
    "sens": "BUY",
@@ -103,17 +97,6 @@
    "dernier_gain_eur_estime": -6.13,
    "ouverte_le": "2026-12-15T06:48:18Z",
    "vue_fermee_le": "2026-12-17T02:54:03Z",
-   "note": "fermée entre deux lectures : le résultat exact est dans le journal"
-  },
-  {
-   "marche": "Ethereum",
-   "sens": "SELL",
-   "entree": 1365.6,
-   "taille": 0.195,
-   "dernier_prix_lu": 1346.3,
-   "dernier_gain_eur_estime": 3.53,
-   "ouverte_le": "2026-12-16T10:57:06Z",
-   "vue_fermee_le": "2026-12-16T20:18:59Z",
    "note": "fermée entre deux lectures : le résultat exact est dans le journal"
   }
  ]

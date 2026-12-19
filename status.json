@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-19T10:18:35+01:00",
+  "maj": "2026-12-19T11:15:13+01:00",
   "demo": false,
   "agents": [
     {
@@ -10,14 +10,12 @@
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
       "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-19T09:47",
-      "resultat": "+18,06 €",
+      "quand": "2026-12-19T10:44",
+      "resultat": "+14,82 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
-      "alertes": [
-        "Les cours reçus sont trop vieux : derniere bougie close il y a 168 min : pas d'entree"
-      ],
+      "alertes": [],
       "equipe": [
         {
           "nom": "Scout",
@@ -47,14 +45,24 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "140 lignes sur 24 h"
+          "note": "143 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-19T09:47",
+          "t": "2026-12-19T10:44",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin donnees perimees, Ethereum donnees perimees, Solana donnees perimees."
+          "fait": "Passage de l'agent : Bitcoin 2/4, Ethereum 2/4, Solana 1/4."
+        },
+        {
+          "t": "2026-12-19T10:44",
+          "type": "Ordre simulé",
+          "fait": "STOP_REMONTE Solana : stop 57.69 -> 58.13 (plus haut 60.60 - 2.47) | dealId 00000000-7c1f-30ef-04a4-93bb0015549e"
+        },
+        {
+          "t": "2026-12-19T10:44",
+          "type": "Ordre simulé",
+          "fait": "STOP_REMONTE Ethereum : stop 1509.2 -> 1517.64 (plus haut 1588.37 - 70.72) | dealId 00000000-7c1e-1156-04a4-93bb0015549e"
         },
         {
           "t": "2026-12-19T09:47",
@@ -113,17 +121,6 @@
           "t": "2026-12-19T02:04",
           "type": "Ordre simulé",
           "fait": "ORDRE_DEMO Bitcoin : BUY Bitcoin prix 46214.30 stop 38588.94 sortie stop-suiveur (4 conditions reunies) taille 0.0057 risque 40.75 EUR dealId 00000000-7c21-20d3-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-18T23:42",
-          "type": "Contrôle de risque",
-          "fait": "REFUSE_PAR_SHIELD Solana : BUY Solana prix 58.15 stop 48.55 sortie stop-suiveur (4 conditions reunies) -> position deja ouverte sur ce marche",
-          "res": "refusé"
-        },
-        {
-          "t": "2026-12-18T23:42",
-          "type": "Ordre simulé",
-          "fait": "STOP_REMONTE Ethereum : stop 1219.84 -> 1482.42 (plus haut 1537.43 - 55.01) | dealId 00000000-7c1e-1156-04a4-93bb0015549e"
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
@@ -136,8 +133,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 10:18 : 1 point(s) à regarder",
-      "quand": "2026-12-19T10:18",
+      "derniere": "Contrôle de 11:15 : tout va bien",
+      "quand": "2026-12-19T11:15",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -148,7 +145,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 10:18"
+          "note": "dernier contrôle à 11:15"
         },
         {
           "nom": "Réparateur",
@@ -265,9 +262,7 @@
       },
       "etat_controle": {
         "pannes": [],
-        "attentions": [
-          "Les cours reçus sont trop vieux : derniere bougie close il y a 168 min : pas d'entree"
-        ]
+        "attentions": []
       }
     },
     {

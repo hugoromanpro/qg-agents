@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-19T18:14:34+01:00",
+  "maj": "2026-12-19T19:10:30+01:00",
   "demo": false,
   "agents": [
     {
@@ -7,15 +7,17 @@
       "nom": "Bot de trading",
       "pole": "Finance",
       "couleur": "#ff6f59",
-      "statut": "actif",
+      "statut": "erreur",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
       "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-19T17:45",
-      "resultat": "+15,52 €",
+      "quand": "2026-12-19T18:38",
+      "resultat": "+3,26 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
-      "alertes": [],
+      "alertes": [
+        "STOP_ECHEC sur Solana"
+      ],
       "equipe": [
         {
           "nom": "Scout",
@@ -27,7 +29,7 @@
           "nom": "Shield",
           "role": "Contrôle le risque avant chaque ordre",
           "statut": "actif",
-          "note": "6 refus sur 24 h"
+          "note": "5 refus sur 24 h"
         },
         {
           "nom": "Taille",
@@ -39,7 +41,7 @@
           "nom": "Pilot",
           "role": "Passe les ordres démo",
           "statut": "actif",
-          "note": "2 ordre(s) sur 24 h"
+          "note": "1 ordre(s) sur 24 h"
         },
         {
           "nom": "Journal",
@@ -50,9 +52,14 @@
       ],
       "fil": [
         {
-          "t": "2026-12-19T17:45",
+          "t": "2026-12-19T18:38",
           "type": "Observation",
           "fait": "Passage de l'agent : Bitcoin 1/4, Ethereum 1/4, Solana 1/4."
+        },
+        {
+          "t": "2026-12-19T18:38",
+          "type": "Erreur",
+          "fait": "STOP_ECHEC Solana : stop vise 58.59 (plus haut 60.64 - 2.06) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.52'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e"
         },
         {
           "t": "2026-12-19T17:45",
@@ -113,14 +120,16 @@
           "t": "2026-12-19T09:47",
           "type": "Erreur",
           "fait": "DONNEES_PERIMEES Bitcoin : derniere bougie close il y a 168 min : pas d'entree"
-        },
-        {
-          "t": "2026-12-19T03:51",
-          "type": "Ordre simulé",
-          "fait": "STOP_REMONTE Ethereum : stop 1506.22 -> 1509.2 (plus haut 1572.65 - 63.45) | dealId 00000000-7c1e-1156-04a4-93bb0015549e"
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
+      "panne": {
+        "titre": "STOP_ECHEC sur Solana",
+        "detail": "stop vise 58.59 (plus haut 60.64 - 2.06) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.52'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e",
+        "depuis": "2026-12-19T18:38",
+        "conseil": "Vérifie la position dans Capital.com (stop garanti en place ?) et envoie-moi le journal.",
+        "autres": []
+      },
       "rapportDans": "controle"
     },
     {
@@ -130,9 +139,9 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 18:14 : tout va bien",
-      "quand": "2026-12-19T18:14",
-      "resultat": "0 panne(s)",
+      "derniere": "Contrôle de 19:10 : 1 panne(s) détectée(s) sur le bot de trading",
+      "quand": "2026-12-19T19:10",
+      "resultat": "1 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
       "coutNote": "Programme GitHub Actions, sans IA",
@@ -142,7 +151,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 18:14"
+          "note": "dernier contrôle à 19:10"
         },
         {
           "nom": "Réparateur",
@@ -158,6 +167,11 @@
         }
       ],
       "fil": [
+        {
+          "t": "2026-12-19T19:10",
+          "type": "Erreur",
+          "fait": "Panne détectée sur le bot de trading : STOP_ECHEC sur Solana."
+        },
         {
           "t": "2026-12-19T10:18",
           "type": "Observation",
@@ -258,7 +272,9 @@
         "sujet": "Bot de trading"
       },
       "etat_controle": {
-        "pannes": [],
+        "pannes": [
+          "STOP_ECHEC sur Solana"
+        ],
         "attentions": []
       }
     },

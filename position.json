@@ -1,6 +1,6 @@
 {
  "version": 1,
- "maj": "2026-12-19T06:56:44Z",
+ "maj": "2026-12-19T07:33:42Z",
  "lecture_ok": true,
  "erreur": null,
  "source": "Capital.com (compte démo), lecture seule, aucun ordre",
@@ -59,7 +59,7 @@
   }
  ],
  "positions_perimees": false,
- "derniere_lecture_ok": "2026-12-19T06:56:44Z",
+ "derniere_lecture_ok": "2026-12-19T07:33:42Z",
  "fermees": [
   {
    "marche": "Solana",

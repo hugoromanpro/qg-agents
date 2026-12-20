@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-20T22:28:44+01:00",
+  "maj": "2026-12-20T22:42:36+01:00",
   "demo": false,
   "agents": [
     {
@@ -50,7 +50,7 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "145 lignes sur 24 h"
+          "note": "136 lignes sur 24 h"
         }
       ],
       "fil": [
@@ -147,8 +147,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 22:28 : 4 panne(s) détectée(s) sur le bot de trading",
-      "quand": "2026-12-20T22:28",
+      "derniere": "Contrôle de 22:42 : 4 panne(s) détectée(s) sur le bot de trading",
+      "quand": "2026-12-20T22:42",
       "resultat": "4 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -159,7 +159,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 22:28"
+          "note": "dernier contrôle à 22:42"
         },
         {
           "nom": "Réparateur",
@@ -171,10 +171,15 @@
           "nom": "Rapporteur",
           "role": "Écrit le rapport de 22 h",
           "statut": "actif",
-          "note": "dernier rapport : 19/12/2026"
+          "note": "dernier rapport : 20/12/2026"
         }
       ],
       "fil": [
+        {
+          "t": "2026-12-20T22:42",
+          "type": "Rapport",
+          "fait": "Rapport du soir écrit : Panne à régler."
+        },
         {
           "t": "2026-12-20T04:20",
           "type": "Erreur",
@@ -249,38 +254,33 @@
           "t": "2026-12-16T22:34",
           "type": "Rapport",
           "fait": "Rapport du soir écrit : Tout va bien."
-        },
-        {
-          "t": "2026-12-15T23:08",
-          "type": "Rapport",
-          "fait": "Rapport du soir écrit : Tout va bien."
         }
       ],
       "rapport": {
-        "date": "19/12/2026",
-        "genere": "2026-12-19T22:25",
+        "date": "20/12/2026",
+        "genere": "2026-12-20T22:42",
         "verdict": "panne",
         "titre": "Panne à régler",
         "lignes": [
           {
             "k": "Passages de l'agent (24 h)",
-            "v": "24 (écart le plus long : 1 h 25)"
+            "v": "23 (écart le plus long : 1 h 25)"
           },
           {
             "k": "Signaux complets (4 sur 4)",
-            "v": "5"
+            "v": "3"
           },
           {
             "k": "Ordres démo ouverts",
-            "v": "1"
+            "v": "2"
           },
           {
             "k": "Sorties / stops remontés",
-            "v": "0 / 14"
+            "v": "2 / 3"
           },
           {
             "k": "Refus du Shield",
-            "v": "4"
+            "v": "1"
           },
           {
             "k": "Signaux manqués / rattrapés",
@@ -288,22 +288,18 @@
           },
           {
             "k": "Erreurs",
-            "v": "8"
+            "v": "4"
           },
           {
             "k": "Solde démo",
-            "v": "1 007,27 € (+19,15 € sur 24 h)"
+            "v": "1 001,39 € (-7,62 € sur 24 h)"
           }
         ],
         "notes": [
-          "STOP_ECHEC sur Solana : stop vise 58.59 (plus haut 60.64 - 2.06) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.52'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e",
-          "STOP_ECHEC sur Solana : stop vise 58.64 (plus haut 60.64 - 2.00) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.52'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e",
-          "STOP_ECHEC sur Solana : stop vise 58.57 (plus haut 60.64 - 2.08) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.5461'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e",
-          "STOP_ECHEC sur Solana : stop vise 58.59 (plus haut 60.64 - 2.06) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.5461'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e",
-          "Réglé : 09:47 : les cours reçus sont trop vieux (derniere bougie close il y a 168 min : pas d'entree), réglé depuis.",
-          "Réglé : 09:47 : les cours reçus sont trop vieux (derniere bougie close il y a 168 min : pas d'entree), réglé depuis.",
-          "Réglé : 09:47 : les cours reçus sont trop vieux (derniere bougie close il y a 168 min : pas d'entree), réglé depuis.",
-          "Réglé : 02:04 : STOP_ECHEC sur Solana, réussi ensuite."
+          "STOP_ECHEC sur Solana : stop vise 59.16 (plus haut 60.64 - 1.48) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.9052'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e",
+          "STOP_ECHEC sur Solana : stop vise 59.16 (plus haut 60.64 - 1.48) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.82'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e",
+          "STOP_ECHEC sur Bitcoin : stop vise 46585.28 (plus haut 47436.25 - 850.97) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 46554.56'} | dealId 00000000-7c21-20d3-04a4-93bb0015549e",
+          "STOP_ECHEC sur Solana : stop vise 59.21 (plus haut 60.64 - 1.44) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.82'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e"
         ],
         "sujet": "Bot de trading"
       },

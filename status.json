@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-20T06:18:50+01:00",
+  "maj": "2026-12-20T07:17:23+01:00",
   "demo": false,
   "agents": [
     {
@@ -10,7 +10,7 @@
       "statut": "erreur",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
       "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-20T05:48",
+      "quand": "2026-12-20T06:43",
       "resultat": "-0,61 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
@@ -50,14 +50,14 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "168 lignes sur 24 h"
+          "note": "167 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-20T05:48",
+          "t": "2026-12-20T06:43",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin 3/4, Ethereum 3/4, Solana 3/4."
+          "fait": "Passage de l'agent : Bitcoin 2/4, Ethereum 2/4, Solana 1/4."
         },
         {
           "t": "2026-12-20T03:48",
@@ -146,8 +146,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 06:18 : 4 panne(s) détectée(s) sur le bot de trading",
-      "quand": "2026-12-20T06:18",
+      "derniere": "Contrôle de 07:17 : 4 panne(s) détectée(s) sur le bot de trading",
+      "quand": "2026-12-20T07:17",
       "resultat": "4 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -158,7 +158,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 06:18"
+          "note": "dernier contrôle à 07:17"
         },
         {
           "nom": "Réparateur",

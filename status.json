@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-20T17:37:59+01:00",
+  "maj": "2026-12-20T18:36:06+01:00",
   "demo": false,
   "agents": [
     {
@@ -10,8 +10,8 @@
       "statut": "erreur",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
       "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-20T16:45",
-      "resultat": "+1,42 €",
+      "quand": "2026-12-20T18:01",
+      "resultat": "+1,39 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
@@ -50,14 +50,14 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "162 lignes sur 24 h"
+          "note": "161 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-20T16:45",
+          "t": "2026-12-20T18:01",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin 2/4, Ethereum 2/4, Solana 3/4."
+          "fait": "Passage de l'agent : Bitcoin 3/4, Ethereum 3/4, Solana 2/4."
         },
         {
           "t": "2026-12-20T16:45",
@@ -147,8 +147,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 17:37 : 4 panne(s) détectée(s) sur le bot de trading",
-      "quand": "2026-12-20T17:37",
+      "derniere": "Contrôle de 18:36 : 4 panne(s) détectée(s) sur le bot de trading",
+      "quand": "2026-12-20T18:36",
       "resultat": "4 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -159,7 +159,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 17:37"
+          "note": "dernier contrôle à 18:36"
         },
         {
           "nom": "Réparateur",

@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-21T03:03:21+01:00",
+  "maj": "2026-12-21T04:37:56+01:00",
   "demo": false,
   "agents": [
     {
@@ -7,18 +7,15 @@
       "nom": "Bot de trading",
       "pole": "Finance",
       "couleur": "#ff6f59",
-      "statut": "erreur",
+      "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
       "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-21T02:35",
+      "quand": "2026-12-21T03:58",
       "resultat": "+1,39 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
       "coutNote": "GitHub Actions gratuit",
-      "alertes": [
-        "STOP_ECHEC sur Bitcoin",
-        "STOP_ECHEC sur Solana"
-      ],
+      "alertes": [],
       "equipe": [
         {
           "nom": "Scout",
@@ -48,14 +45,14 @@
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "123 lignes sur 24 h"
+          "note": "119 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-21T02:35",
+          "t": "2026-12-21T03:58",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin 2/4, Ethereum 2/4, Solana 1/4."
+          "fait": "Passage de l'agent : Bitcoin 1/4, Ethereum 1/4, Solana 1/4."
         },
         {
           "t": "2026-12-20T16:45",
@@ -125,15 +122,6 @@
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
-      "panne": {
-        "titre": "STOP_ECHEC sur Bitcoin",
-        "detail": "stop vise 46585.28 (plus haut 47436.25 - 850.97) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 46554.56'} | dealId 00000000-7c21-20d3-04a4-93bb0015549e",
-        "depuis": "2026-12-20T03:48",
-        "conseil": "Vérifie la position dans Capital.com (stop garanti en place ?) et envoie-moi le journal.",
-        "autres": [
-          "STOP_ECHEC sur Solana"
-        ]
-      },
       "rapportDans": "controle"
     },
     {
@@ -143,9 +131,9 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 03:03 : 2 panne(s) détectée(s) sur le bot de trading",
-      "quand": "2026-12-21T03:03",
-      "resultat": "2 panne(s)",
+      "derniere": "Contrôle de 04:37 : tout va bien",
+      "quand": "2026-12-21T04:37",
+      "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
       "coutNote": "Programme GitHub Actions, sans IA",
@@ -155,7 +143,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 03:03"
+          "note": "dernier contrôle à 04:37"
         },
         {
           "nom": "Réparateur",
@@ -171,6 +159,18 @@
         }
       ],
       "fil": [
+        {
+          "t": "2026-12-21T04:37",
+          "type": "Contrôle",
+          "fait": "Panne réglée : STOP_ECHEC sur Solana.",
+          "res": "validé"
+        },
+        {
+          "t": "2026-12-21T04:37",
+          "type": "Contrôle",
+          "fait": "Panne réglée : STOP_ECHEC sur Bitcoin.",
+          "res": "validé"
+        },
         {
           "t": "2026-12-20T22:42",
           "type": "Rapport",
@@ -240,16 +240,6 @@
           "t": "2026-12-18T22:29",
           "type": "Rapport",
           "fait": "Rapport du soir écrit : Tout va bien."
-        },
-        {
-          "t": "2026-12-17T22:33",
-          "type": "Rapport",
-          "fait": "Rapport du soir écrit : Tout va bien."
-        },
-        {
-          "t": "2026-12-16T22:34",
-          "type": "Rapport",
-          "fait": "Rapport du soir écrit : Tout va bien."
         }
       ],
       "rapport": {
@@ -300,10 +290,7 @@
         "sujet": "Bot de trading"
       },
       "etat_controle": {
-        "pannes": [
-          "STOP_ECHEC sur Bitcoin",
-          "STOP_ECHEC sur Solana"
-        ],
+        "pannes": [],
         "attentions": []
       }
     },

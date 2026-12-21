@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-21T09:08:24+01:00",
+  "maj": "2026-12-21T10:40:07+01:00",
   "demo": false,
   "agents": [
     {
@@ -9,8 +9,8 @@
       "couleur": "#ff6f59",
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
-      "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-21T08:31",
+      "derniere": "Passage terminé — 2 ordre démo",
+      "quand": "2026-12-21T10:09",
       "resultat": "+1,39 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
@@ -27,7 +27,7 @@
           "nom": "Shield",
           "role": "Contrôle le risque avant chaque ordre",
           "statut": "actif",
-          "note": "1 refus sur 24 h"
+          "note": "2 refus sur 24 h"
         },
         {
           "nom": "Taille",
@@ -39,20 +39,36 @@
           "nom": "Pilot",
           "role": "Passe les ordres démo",
           "statut": "actif",
-          "note": "2 ordre(s) sur 24 h"
+          "note": "4 ordre(s) sur 24 h"
         },
         {
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "112 lignes sur 24 h"
+          "note": "115 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-21T08:31",
+          "t": "2026-12-21T10:09",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin 1/4, Ethereum 1/4, Solana 0/4."
+          "fait": "Passage de l'agent : Bitcoin 4/4, Ethereum 4/4, Solana 4/4."
+        },
+        {
+          "t": "2026-12-21T10:09",
+          "type": "Contrôle de risque",
+          "fait": "REFUSE_PAR_SHIELD Solana : SELL Solana prix 57.86 stop 67.40 sortie stop-suiveur (4 conditions reunies) -> risque crypto cumule trop haut (121.8 EUR)",
+          "res": "refusé"
+        },
+        {
+          "t": "2026-12-21T10:09",
+          "type": "Ordre simulé",
+          "fait": "ORDRE_DEMO Ethereum : SELL Ethereum prix 1488.96 stop 1734.64 sortie stop-suiveur (4 conditions reunies) taille 0.179 risque 41.15 EUR dealId 00000000-7c57-ccb8-04a4-93bb0015549e"
+        },
+        {
+          "t": "2026-12-21T10:09",
+          "type": "Ordre simulé",
+          "fait": "ORDRE_DEMO Bitcoin : SELL Bitcoin prix 45260.95 stop 52729.01 sortie stop-suiveur (4 conditions reunies) taille 0.0059 risque 41.23 EUR dealId 00000000-7c57-cc96-04a4-93bb0015549e"
         },
         {
           "t": "2026-12-20T16:45",
@@ -104,21 +120,6 @@
           "t": "2026-12-20T02:02",
           "type": "Ordre simulé",
           "fait": "STOP_REMONTE Bitcoin : stop 46362.07 -> 46554.56 (plus haut 47436.25 - 881.69) | dealId 00000000-7c21-20d3-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-19T23:39",
-          "type": "Ordre simulé",
-          "fait": "STOP_REMONTE Solana : stop 58.75 -> 58.82 (plus haut 60.64 - 1.82) | dealId 00000000-7c1f-30ef-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-19T23:39",
-          "type": "Ordre simulé",
-          "fait": "STOP_REMONTE Bitcoin : stop 46319.49 -> 46362.07 (plus haut 47436.25 - 1074.18) | dealId 00000000-7c21-20d3-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-19T22:39",
-          "type": "Ordre simulé",
-          "fait": "STOP_REMONTE Solana : stop 58.52 -> 58.75 (plus haut 60.64 - 1.89) | dealId 00000000-7c1f-30ef-04a4-93bb0015549e"
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
@@ -131,8 +132,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 09:08 : tout va bien",
-      "quand": "2026-12-21T09:08",
+      "derniere": "Contrôle de 10:40 : tout va bien",
+      "quand": "2026-12-21T10:40",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -143,7 +144,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 09:08"
+          "note": "dernier contrôle à 10:40"
         },
         {
           "nom": "Réparateur",

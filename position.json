@@ -1,49 +1,36 @@
 {
  "version": 1,
- "maj": "2026-12-21T22:23:30Z",
+ "maj": "2026-12-21T22:48:48Z",
  "lecture_ok": true,
  "erreur": null,
  "source": "Capital.com (compte démo), lecture seule, aucun ordre",
- "fx_eur_usd": 1.07003,
- "positions": [
+ "fx_eur_usd": 1.07043,
+ "positions": [],
+ "positions_perimees": false,
+ "derniere_lecture_ok": "2026-12-21T22:48:48Z",
+ "fermees": [
   {
-   "cle": "BTCUSD|2026-12-21T09:09:13.180",
-   "marche": "Bitcoin",
-   "epic": "BTCUSD",
+   "marche": "Ethereum",
    "sens": "SELL",
-   "taille": 0.0059,
-   "entree": 45373.3,
-   "prix_actuel": 44956.65,
-   "prix_lu_a": "2026-12-21T22:23:34.008",
-   "valeur_eur": 250.18,
-   "gain_eur_estime": 2.3,
-   "stop": 52729.01,
-   "stop_garanti": true,
-   "resultat_au_stop_eur": -40.56,
-   "distance_stop_pct": 17.29,
-   "ouverte_le": "2026-12-21T09:09:13Z"
+   "entree": 1496.19,
+   "taille": 0.179,
+   "dernier_prix_lu": 1482.62,
+   "dernier_gain_eur_estime": 2.27,
+   "ouverte_le": "2026-12-21T09:09:19Z",
+   "vue_fermee_le": "2026-12-21T22:48:48Z",
+   "note": "fermée entre deux lectures : le résultat exact est dans le journal"
   },
   {
-   "cle": "ETHUSD|2026-12-21T09:09:19.058",
-   "marche": "Ethereum",
-   "epic": "ETHUSD",
+   "marche": "Bitcoin",
    "sens": "SELL",
-   "taille": 0.179,
-   "entree": 1496.19,
-   "prix_actuel": 1482.62,
-   "prix_lu_a": "2026-12-21T22:23:34.731",
-   "valeur_eur": 250.29,
-   "gain_eur_estime": 2.27,
-   "stop": 1734.64,
-   "stop_garanti": true,
-   "resultat_au_stop_eur": -39.89,
-   "distance_stop_pct": 17.0,
-   "ouverte_le": "2026-12-21T09:09:19Z"
-  }
- ],
- "positions_perimees": false,
- "derniere_lecture_ok": "2026-12-21T22:23:30Z",
- "fermees": [
+   "entree": 45373.3,
+   "taille": 0.0059,
+   "dernier_prix_lu": 44956.65,
+   "dernier_gain_eur_estime": 2.3,
+   "ouverte_le": "2026-12-21T09:09:13Z",
+   "vue_fermee_le": "2026-12-21T22:48:48Z",
+   "note": "fermée entre deux lectures : le résultat exact est dans le journal"
+  },
   {
    "marche": "Ethereum",
    "sens": "BUY",
@@ -75,28 +62,6 @@
    "dernier_gain_eur_estime": 8.32,
    "ouverte_le": "2026-12-18T17:43:08Z",
    "vue_fermee_le": "2026-12-20T03:20:39Z",
-   "note": "fermée entre deux lectures : le résultat exact est dans le journal"
-  },
-  {
-   "marche": "Bitcoin",
-   "sens": "BUY",
-   "entree": 46273.0,
-   "taille": 0.0057,
-   "dernier_prix_lu": 46584.8,
-   "dernier_gain_eur_estime": 1.67,
-   "ouverte_le": "2026-12-19T01:04:13Z",
-   "vue_fermee_le": "2026-12-20T03:20:39Z",
-   "note": "fermée entre deux lectures : le résultat exact est dans le journal"
-  },
-  {
-   "marche": "Ethereum",
-   "sens": "BUY",
-   "entree": 1476.26,
-   "taille": 0.182,
-   "dernier_prix_lu": 1557.12,
-   "dernier_gain_eur_estime": 13.8,
-   "ouverte_le": "2026-12-18T15:45:24Z",
-   "vue_fermee_le": "2026-12-19T17:38:16Z",
    "note": "fermée entre deux lectures : le résultat exact est dans le journal"
   }
  ]

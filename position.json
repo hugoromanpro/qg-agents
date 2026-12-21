@@ -1,10 +1,10 @@
 {
  "version": 1,
- "maj": "2026-12-21T21:23:38Z",
+ "maj": "2026-12-21T21:35:24Z",
  "lecture_ok": true,
  "erreur": null,
  "source": "Capital.com (compte démo), lecture seule, aucun ordre",
- "fx_eur_usd": 1.06973,
+ "fx_eur_usd": 1.06977,
  "positions": [
   {
    "cle": "BTCUSD|2026-12-21T09:09:13.180",
@@ -13,14 +13,14 @@
    "sens": "SELL",
    "taille": 0.0059,
    "entree": 45373.3,
-   "prix_actuel": 44895.45,
-   "prix_lu_a": "2026-12-21T21:23:42.608",
-   "valeur_eur": 250.25,
-   "gain_eur_estime": 2.64,
+   "prix_actuel": 44796.4,
+   "prix_lu_a": "2026-12-21T21:35:26.388",
+   "valeur_eur": 250.24,
+   "gain_eur_estime": 3.18,
    "stop": 52729.01,
    "stop_garanti": true,
    "resultat_au_stop_eur": -40.57,
-   "distance_stop_pct": 17.45,
+   "distance_stop_pct": 17.71,
    "ouverte_le": "2026-12-21T09:09:13Z"
   },
   {
@@ -30,19 +30,19 @@
    "sens": "SELL",
    "taille": 0.179,
    "entree": 1496.19,
-   "prix_actuel": 1475.97,
-   "prix_lu_a": "2026-12-21T21:23:40.437",
-   "valeur_eur": 250.36,
-   "gain_eur_estime": 3.38,
+   "prix_actuel": 1472.81,
+   "prix_lu_a": "2026-12-21T21:35:26.254",
+   "valeur_eur": 250.35,
+   "gain_eur_estime": 3.91,
    "stop": 1734.64,
    "stop_garanti": true,
    "resultat_au_stop_eur": -39.9,
-   "distance_stop_pct": 17.53,
+   "distance_stop_pct": 17.78,
    "ouverte_le": "2026-12-21T09:09:19Z"
   }
  ],
  "positions_perimees": false,
- "derniere_lecture_ok": "2026-12-21T21:23:38Z",
+ "derniere_lecture_ok": "2026-12-21T21:35:24Z",
  "fermees": [
   {
    "marche": "Ethereum",

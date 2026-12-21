@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-21T22:23:38+01:00",
+  "maj": "2026-12-21T22:35:24+01:00",
   "demo": false,
   "agents": [
     {
@@ -133,8 +133,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 22:23 : tout va bien",
-      "quand": "2026-12-21T22:23",
+      "derniere": "Contrôle de 22:35 : tout va bien",
+      "quand": "2026-12-21T22:35",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -145,7 +145,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 22:23"
+          "note": "dernier contrôle à 22:35"
         },
         {
           "nom": "Réparateur",
@@ -157,10 +157,15 @@
           "nom": "Rapporteur",
           "role": "Écrit le rapport de 22 h",
           "statut": "actif",
-          "note": "dernier rapport : 20/12/2026"
+          "note": "dernier rapport : 21/12/2026"
         }
       ],
       "fil": [
+        {
+          "t": "2026-12-21T22:35",
+          "type": "Rapport",
+          "fait": "Rapport du soir écrit : Tout va bien."
+        },
         {
           "t": "2026-12-21T04:37",
           "type": "Contrôle",
@@ -237,26 +242,21 @@
           "t": "2026-12-19T02:40",
           "type": "Erreur",
           "fait": "Panne détectée sur le bot de trading : STOP_ECHEC sur Solana."
-        },
-        {
-          "t": "2026-12-18T22:29",
-          "type": "Rapport",
-          "fait": "Rapport du soir écrit : Tout va bien."
         }
       ],
       "rapport": {
-        "date": "20/12/2026",
-        "genere": "2026-12-20T22:42",
-        "verdict": "panne",
-        "titre": "Panne à régler",
+        "date": "21/12/2026",
+        "genere": "2026-12-21T22:35",
+        "verdict": "ok",
+        "titre": "Tout va bien",
         "lignes": [
           {
             "k": "Passages de l'agent (24 h)",
-            "v": "23 (écart le plus long : 1 h 25)"
+            "v": "22 (écart le plus long : 1 h 49)"
           },
           {
             "k": "Signaux complets (4 sur 4)",
-            "v": "3"
+            "v": "4"
           },
           {
             "k": "Ordres démo ouverts",
@@ -264,11 +264,11 @@
           },
           {
             "k": "Sorties / stops remontés",
-            "v": "2 / 3"
+            "v": "0 / 0"
           },
           {
             "k": "Refus du Shield",
-            "v": "1"
+            "v": "2"
           },
           {
             "k": "Signaux manqués / rattrapés",
@@ -276,19 +276,14 @@
           },
           {
             "k": "Erreurs",
-            "v": "4"
+            "v": "0"
           },
           {
             "k": "Solde démo",
-            "v": "1 001,39 € (-7,62 € sur 24 h)"
+            "v": "1 010,37 € (+8,98 € sur 24 h)"
           }
         ],
-        "notes": [
-          "STOP_ECHEC sur Solana : stop vise 59.16 (plus haut 60.64 - 1.48) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.9052'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e",
-          "STOP_ECHEC sur Solana : stop vise 59.16 (plus haut 60.64 - 1.48) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.82'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e",
-          "STOP_ECHEC sur Bitcoin : stop vise 46585.28 (plus haut 47436.25 - 850.97) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 46554.56'} | dealId 00000000-7c21-20d3-04a4-93bb0015549e",
-          "STOP_ECHEC sur Solana : stop vise 59.21 (plus haut 60.64 - 1.44) -> modification refusee (code 400) {'errorCode': 'error.invalid.stoploss.maxvalue: 58.82'} | dealId 00000000-7c1f-30ef-04a4-93bb0015549e"
-        ],
+        "notes": [],
         "sujet": "Bot de trading"
       },
       "etat_controle": {

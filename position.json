@@ -1,13 +1,13 @@
 {
  "version": 1,
- "maj": "2026-12-24T21:19:52Z",
+ "maj": "2026-12-24T23:24:23Z",
  "lecture_ok": true,
  "erreur": null,
  "source": "Capital.com (compte démo), lecture seule, aucun ordre",
- "fx_eur_usd": 1.07042,
+ "fx_eur_usd": 1.07029,
  "positions": [],
  "positions_perimees": false,
- "derniere_lecture_ok": "2026-12-24T21:19:52Z",
+ "derniere_lecture_ok": "2026-12-24T23:24:23Z",
  "fermees": [
   {
    "marche": "Ethereum",

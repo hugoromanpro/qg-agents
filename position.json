@@ -1,13 +1,31 @@
 {
  "version": 1,
- "maj": "2026-12-24T23:24:23Z",
+ "maj": "2026-12-25T01:11:47Z",
  "lecture_ok": true,
  "erreur": null,
  "source": "Capital.com (compte démo), lecture seule, aucun ordre",
  "fx_eur_usd": 1.07029,
- "positions": [],
+ "positions": [
+  {
+   "cle": "ETHUSD|2026-12-25T01:11:42.617",
+   "marche": "Ethereum",
+   "epic": "ETHUSD",
+   "sens": "SELL",
+   "taille": 0.171,
+   "entree": 1563.3,
+   "prix_actuel": 1565.32,
+   "prix_lu_a": "2026-12-25T01:11:50.008",
+   "valeur_eur": 249.77,
+   "gain_eur_estime": -0.32,
+   "stop": 1822.67,
+   "stop_garanti": true,
+   "resultat_au_stop_eur": -41.44,
+   "distance_stop_pct": 16.44,
+   "ouverte_le": "2026-12-25T01:11:42Z"
+  }
+ ],
  "positions_perimees": false,
- "derniere_lecture_ok": "2026-12-24T23:24:23Z",
+ "derniere_lecture_ok": "2026-12-25T01:11:47Z",
  "fermees": [
   {
    "marche": "Ethereum",

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "maj": "2026-12-25T23:18:17Z",
+ "maj": "2026-12-25T23:41:36Z",
  "lecture_ok": true,
  "erreur": null,
  "source": "Capital.com (compte démo), lecture seule, aucun ordre",
@@ -13,19 +13,19 @@
    "sens": "SELL",
    "taille": 0.171,
    "entree": 1563.3,
-   "prix_actuel": 1591.49,
-   "prix_lu_a": "2026-12-25T23:18:20.412",
+   "prix_actuel": 1588.59,
+   "prix_lu_a": "2026-12-25T23:41:39.869",
    "valeur_eur": 249.77,
-   "gain_eur_estime": -4.5,
+   "gain_eur_estime": -4.04,
    "stop": 1822.67,
    "stop_garanti": true,
    "resultat_au_stop_eur": -41.44,
-   "distance_stop_pct": 14.53,
+   "distance_stop_pct": 14.74,
    "ouverte_le": "2026-12-25T01:11:42Z"
   }
  ],
  "positions_perimees": false,
- "derniere_lecture_ok": "2026-12-25T23:18:17Z",
+ "derniere_lecture_ok": "2026-12-25T23:41:36Z",
  "fermees": [
   {
    "marche": "Ethereum",

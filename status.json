@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-25T01:20:44+01:00",
+  "maj": "2026-12-25T02:47:21+01:00",
   "demo": false,
   "agents": [
     {
@@ -9,8 +9,8 @@
       "couleur": "#ff6f59",
       "statut": "actif",
       "role": "Surveille Bitcoin, Ethereum et Solana en bougies 1 h sur Capital.com (compte démo) et prend des positions simulées.",
-      "derniere": "Passage terminé — aucun ordre",
-      "quand": "2026-12-25T00:45",
+      "derniere": "Passage terminé — 1 ordre démo",
+      "quand": "2026-12-25T02:11",
       "resultat": "-11,88 €",
       "resLabel": "Résultat démo depuis le départ",
       "cout": "0 € / mois",
@@ -38,21 +38,26 @@
         {
           "nom": "Pilot",
           "role": "Passe les ordres démo",
-          "statut": "pause",
-          "note": "attend un signal"
+          "statut": "actif",
+          "note": "1 ordre(s) sur 24 h"
         },
         {
           "nom": "Journal",
           "role": "Note chaque décision",
           "statut": "actif",
-          "note": "48 lignes sur 24 h"
+          "note": "49 lignes sur 24 h"
         }
       ],
       "fil": [
         {
-          "t": "2026-12-25T00:45",
+          "t": "2026-12-25T02:11",
           "type": "Observation",
-          "fait": "Passage de l'agent : Bitcoin tendance baissiere (-18.6 % contre moyenne 50 jours), prix trop loin de la moyenne, attente, Ethereum tendance baissiere (-10.0 % contre moyenne 50 jours), prix trop loin de la moyenne, attente."
+          "fait": "Passage de l'agent : Bitcoin tendance baissiere (-13.9 % contre moyenne 50 jours), prix trop loin de la moyenne, attente, Ethereum tendance baissiere (-6.9 % contre moyenne 50 jours), position ouverte."
+        },
+        {
+          "t": "2026-12-25T02:11",
+          "type": "Ordre simulé",
+          "fait": "ORDRE_DEMO Ethereum : SELL Ethereum prix 1564.53 stop 1822.67 sortie quand la tendance de fond s'inverse taille 0.171 risque 41.24 EUR dealId 00000000-7d15-d7af-04a4-93bb0015549e"
         },
         {
           "t": "2026-12-23T00:44",
@@ -118,11 +123,6 @@
           "t": "2026-12-20T15:54",
           "type": "Ordre simulé",
           "fait": "ORDRE_DEMO Ethereum : BUY Ethereum prix 1563.27 stop 1305.33 sortie stop-suiveur (4 conditions reunies) taille 0.17 risque 41.11 EUR dealId 00000000-7c24-a199-04a4-93bb0015549e"
-        },
-        {
-          "t": "2026-12-20T15:54",
-          "type": "Ordre simulé",
-          "fait": "ORDRE_DEMO Bitcoin : BUY Bitcoin prix 47045.15 stop 39282.70 sortie stop-suiveur (4 conditions reunies) taille 0.0056 risque 40.75 EUR dealId 00000000-7c24-a188-04a4-93bb0015549e"
         }
       ],
       "lien": "https://hugoromanpro.github.io/suivis-agent-/",
@@ -135,8 +135,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 01:20 : tout va bien",
-      "quand": "2026-12-25T01:20",
+      "derniere": "Contrôle de 02:47 : tout va bien",
+      "quand": "2026-12-25T02:47",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -147,7 +147,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 01:20"
+          "note": "dernier contrôle à 02:47"
         },
         {
           "nom": "Réparateur",

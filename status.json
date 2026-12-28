@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-28T22:22:54+01:00",
+  "maj": "2026-12-28T22:34:08+01:00",
   "demo": false,
   "agents": [
     {
@@ -135,8 +135,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 22:22 : tout va bien",
-      "quand": "2026-12-28T22:22",
+      "derniere": "Contrôle de 22:34 : tout va bien",
+      "quand": "2026-12-28T22:34",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -147,7 +147,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 22:22"
+          "note": "dernier contrôle à 22:34"
         },
         {
           "nom": "Réparateur",
@@ -159,10 +159,15 @@
           "nom": "Rapporteur",
           "role": "Écrit le rapport de 22 h",
           "statut": "actif",
-          "note": "dernier rapport : 27/12/2026"
+          "note": "dernier rapport : 28/12/2026"
         }
       ],
       "fil": [
+        {
+          "t": "2026-12-28T22:34",
+          "type": "Rapport",
+          "fait": "Rapport du soir écrit : Tout va bien."
+        },
         {
           "t": "2026-12-27T22:28",
           "type": "Rapport",
@@ -236,23 +241,17 @@
           "type": "Contrôle",
           "fait": "Panne réglée : STOP_ECHEC sur Solana.",
           "res": "validé"
-        },
-        {
-          "t": "2026-12-19T23:12",
-          "type": "Contrôle",
-          "fait": "Panne réglée : STOP_ECHEC sur Solana.",
-          "res": "validé"
         }
       ],
       "rapport": {
-        "date": "27/12/2026",
-        "genere": "2026-12-27T22:28",
+        "date": "28/12/2026",
+        "genere": "2026-12-28T22:34",
         "verdict": "ok",
         "titre": "Tout va bien",
         "lignes": [
           {
             "k": "Passages de l'agent (24 h)",
-            "v": "24 (écart le plus long : 1 h 29)"
+            "v": "21 (écart le plus long : 1 h 39)"
           },
           {
             "k": "Signaux complets (4 sur 4)",
@@ -280,7 +279,7 @@
           },
           {
             "k": "Solde démo",
-            "v": "982,37 € (-4,46 € sur 24 h)"
+            "v": "989,98 € (+5,02 € sur 24 h)"
           }
         ],
         "notes": [

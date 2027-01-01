@@ -1,5 +1,5 @@
 {
-  "maj": "2027-01-01T22:20:15+01:00",
+  "maj": "2027-01-01T22:30:36+01:00",
   "demo": false,
   "agents": [
     {
@@ -135,8 +135,8 @@
       "couleur": "#4fa3ff",
       "statut": "actif",
       "role": "Surveille le bot de trading toutes les heures, relance un passage manqué, écrit le rapport de 22 h. Il ne touche jamais au code ni aux règles du bot.",
-      "derniere": "Contrôle de 22:20 : tout va bien",
-      "quand": "2027-01-01T22:20",
+      "derniere": "Contrôle de 22:30 : tout va bien",
+      "quand": "2027-01-01T22:30",
       "resultat": "0 panne(s)",
       "resLabel": "Pannes ouvertes sur le bot de trading",
       "cout": "0 € / mois",
@@ -147,7 +147,7 @@
           "nom": "Surveillant",
           "role": "Lit le journal du bot toutes les heures",
           "statut": "actif",
-          "note": "dernier contrôle à 22:20"
+          "note": "dernier contrôle à 22:30"
         },
         {
           "nom": "Réparateur",
@@ -159,10 +159,15 @@
           "nom": "Rapporteur",
           "role": "Écrit le rapport de 22 h",
           "statut": "actif",
-          "note": "dernier rapport : 31/12/2026"
+          "note": "dernier rapport : 01/01/2027"
         }
       ],
       "fil": [
+        {
+          "t": "2027-01-01T22:30",
+          "type": "Rapport",
+          "fait": "Rapport du soir écrit : Tout va bien."
+        },
         {
           "t": "2026-12-31T22:31",
           "type": "Rapport",
@@ -234,30 +239,25 @@
           "t": "2026-12-20T22:42",
           "type": "Rapport",
           "fait": "Rapport du soir écrit : Panne à régler."
-        },
-        {
-          "t": "2026-12-20T04:20",
-          "type": "Erreur",
-          "fait": "Panne détectée sur le bot de trading : STOP_ECHEC sur Bitcoin."
         }
       ],
       "rapport": {
-        "date": "31/12/2026",
-        "genere": "2026-12-31T22:31",
+        "date": "01/01/2027",
+        "genere": "2027-01-01T22:30",
         "verdict": "ok",
         "titre": "Tout va bien",
         "lignes": [
           {
             "k": "Passages de l'agent (24 h)",
-            "v": "23 (écart le plus long : 1 h 38)"
+            "v": "22 (écart le plus long : 1 h 43)"
           },
           {
             "k": "Signaux complets (4 sur 4)",
-            "v": "1"
+            "v": "0"
           },
           {
             "k": "Ordres démo ouverts",
-            "v": "1"
+            "v": "0"
           },
           {
             "k": "Sorties / stops remontés",
@@ -277,10 +277,12 @@
           },
           {
             "k": "Solde démo",
-            "v": "996,07 € (+9,41 € sur 24 h)"
+            "v": "994,45 € (+1,21 € sur 24 h)"
           }
         ],
-        "notes": [],
+        "notes": [
+          "Aucun signal complet sur 24 h."
+        ],
         "sujet": "Bot de trading"
       },
       "etat_controle": {

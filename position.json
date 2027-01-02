@@ -1,6 +1,6 @@
 {
  "version": 1,
- "maj": "2027-01-02T07:00:59Z",
+ "maj": "2027-01-02T07:38:33Z",
  "lecture_ok": true,
  "erreur": null,
  "source": "Capital.com (compte démo), lecture seule, aucun ordre",
@@ -42,7 +42,7 @@
   }
  ],
  "positions_perimees": false,
- "derniere_lecture_ok": "2027-01-02T07:00:59Z",
+ "derniere_lecture_ok": "2027-01-02T07:38:33Z",
  "fermees": [
   {
    "marche": "Ethereum",
